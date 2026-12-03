@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_finance_news.sh — 全球财经/政策新闻每日汇总
 # 每天早上 07:30 HKT 由系统 crontab 触发（算力空闲窗口）
-# 双通道抓取：13 个直连 RSS（NBER / Yahoo Finance 已退役）+ 10 个财经 X 账号 → LLM 分析 → 一份结构化简报推送
+# 双通道抓取：12 个直连 RSS（NBER / Yahoo Finance / Guardian World 已退役）+ 10 个财经 X 账号 → LLM 分析 → 一份结构化简报推送
 #
 # 输出格式：
 #   1. 原始新闻列表（出处/时间/价值/关键点评）
@@ -74,7 +74,7 @@ RSS_FEEDS=(
     "BBC Business|https://feeds.bbci.co.uk/news/business/rss.xml|BBC商业新闻|intl"
     "BBC World|https://feeds.bbci.co.uk/news/world/rss.xml|BBC世界新闻(地缘政治)|intl"
     "CNBC|https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114|CNBC财经|intl"
-    "Guardian World|https://www.theguardian.com/world/rss|卫报世界新闻(政治)|intl"
+    # Guardian World 已退役（2026-12-01/02/03 连续三天 HTTP 403；12-03 Mac Mini 用浏览器 UA 直接请求 /world/rss 仍 403 = 对本机出口地址整体拒绝，非请求写法问题）— 剔除避免每日 403 WARN 噪声（V37.9.391，镜像 NBER V37.9.266 / Yahoo V37.9.379）；世界/地缘政治仍由 BBC World + Al Jazeera 覆盖
     # V37.8.14 新增: 地缘政治+智库分析(Mac Mini 2026-04-17 验证)
     "Al Jazeera|https://www.aljazeera.com/xml/rss/all.xml|半岛电视台(中东/全球政治)|intl"
     "Brookings|https://www.brookings.edu/feed/atom/|布鲁金斯学会(政策分析)|intl"
