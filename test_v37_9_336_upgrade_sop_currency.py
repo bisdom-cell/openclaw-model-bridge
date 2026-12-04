@@ -2366,14 +2366,14 @@ class TestMechanicalReading287(unittest.TestCase):
         self.doc = _read()
         self.head = self.doc[:self.doc.index("## 一、版本概览")]
         self.sec28 = self.doc[self.doc.index("## 第二十八节"):]
-        self.s287 = self.sec28[self.sec28.index("### 28.7"):]
+        self.s287 = _slice(self.sec28, "### 28.7", "### 28.8")
         self.root = os.path.dirname(os.path.abspath(__file__))
 
     def test_reading_lives_inside_section28_and_no_new_eval(self):
         self.assertEqual(_latest_eval(self.doc), ("第二十八节", "十七", "2026-11-19"), "机械读数不产生新的正式评估节")
         self.assertNotIn("## 第二十九节", self.doc)
         self.assertIn("### 28.7 机械读数（2026-11-27，2026.11.7 / 11.8 / 11.9 / 11.10）", self.sec28)
-        self.assertNotIn("### 28.8", self.sec28, "28.8 只能由下一次读数产生")
+        self.assertLess(self.sec28.index("### 28.7"), self.sec28.index("### 28.8"), "28.8 须在 28.7 之后")
         self.assertIn("下一次机械读数的位置为 28.8", self.s287)
 
     def test_criteria_recorded_as_measured(self):
@@ -2409,7 +2409,7 @@ class TestMechanicalReading287(unittest.TestCase):
             self.assertEqual(len(rows), 1, f"20.4 表须追加 {ver} 一行")
             self.assertIn(cells, rows[0])
             self.assertNotIn("✅ CLEAN", rows[0])
-        for kw in ("2026.11.7 / 11.8 / 11.9 / 11.10 机械读数：2026-11-27", "上游 latest **2026.11.10**", "机械读数见 28.7",
+        for kw in ("2026.11.7 / 11.8 / 11.9 / 11.10 机械读数：2026-11-27", "11.7–11.10 机械读数见 28.7",
                    "11-27 读数 54/75", "11.9 不可判", "连续干净计数 **0/2**"):
             self.assertIn(kw, self.head, f"头部须同步「{kw}」")
 
@@ -2449,6 +2449,119 @@ class TestMechanicalReading287(unittest.TestCase):
         with open(os.path.join(self.root, "docs", "config.md"), encoding="utf-8") as f:
             head = "\n".join(f.read().splitlines()[:6])
         for kw in ("2026.11.7 / 11.8 / 11.9 / 11.10 机械读数（2026-11-27", "28.7", "11.9 不可判", "54/75", "只登记不改规则"):
+            self.assertIn(kw, head, f"docs/config.md 头行缺「{kw}」")
+
+
+class TestMechanicalReading288(unittest.TestCase):
+    """V37.9.392 2026.11.11 / 11.12 / 11.13 / 12.1 / 12.2 机械读数（2026-12-04）——节奏规则第三次执行。
+
+    钉住：读数在第二十八节内、没有新评估节 / 五版判据如实且计数仍 0/2 / 没做的核对写明 /
+    「11.12 只因弃用期限清单读成 DIRTY」与「12.1 清单小节消失」如实登记且不改规则 / 兼容记录是否移除写明未核实 /
+    20.4 五行 / 头部与 config.md 同步 / LAST_EVAL_DATE 不重置 / 两种真实形态喂 19.8 协议得到文档记录的结果。
+    """
+
+    def setUp(self):
+        self.doc = _read()
+        self.head = self.doc[:self.doc.index("## 一、版本概览")]
+        self.sec28 = self.doc[self.doc.index("## 第二十八节"):]
+        self.s288 = self.sec28[self.sec28.index("### 28.8"):]
+        self.root = os.path.dirname(os.path.abspath(__file__))
+
+    def test_reading_lives_inside_section28_and_no_new_eval(self):
+        self.assertEqual(_latest_eval(self.doc), ("第二十八节", "十七", "2026-11-19"), "机械读数不产生新的正式评估节")
+        self.assertNotIn("## 第二十九节", self.doc)
+        self.assertIn("### 28.8 机械读数（2026-12-04，2026.11.11 / 11.12 / 11.13 / 12.1 / 12.2）", self.sec28)
+        self.assertNotIn("### 28.9", self.sec28, "28.9 只能由下一次读数产生")
+        self.assertIn("下一次机械读数的位置为 28.9", self.s288)
+
+    def test_criteria_recorded_as_measured(self):
+        for kw in ("8 / 0 / 7 / 8 / 8", "7 in-range", "38 / 8 / 85 / 46 / 134", "**DIRTY 44**",
+                   "75 / 29 / 540 / 104 / 363", "**DIRTY 45**", "14 / 21 / 816 / 35 / 32", "837 in-range",
+                   "不可判优先，这里不记 CLEAN", "12 / 2 / 35 / 14 / 33", "结论不依赖这个选择", "仍 0/2",
+                   "**2.96 天**", "**1.07 天**", "**1.82 天**", "**1.15 天**", "**1.64 天**", "**3.5/周**",
+                   ">=24.16.0 <25 || >=26.1.0", "与 11.10 逐字相同", "没有在 Mac Mini 上复核",
+                   "218 天", "15/180 天", "59/75"):
+            self.assertIn(kw, self.s288, f"28.8 缺判据要素「{kw}」")
+        for bad in ("CLEAN(0)", "计数 0 → 1", "计数 1/2", "连续干净计数由 0", "12.1 CLEAN", "11.12 CLEAN", "N/A_HOTFIX"):
+            self.assertNotIn(bad, self.s288, f"本次没有任何一版记为干净，不得出现「{bad}」")
+
+    def test_scope_limits_and_registered_observations(self):
+        for kw in ("没有做 dist 函数对照", "docs 默认值对比", "升级路径文档对比", "前置 B 复查", "不新开评估节",
+                   "LAST_EVAL_DATE 仍是 2026-11-19", "前置 C 仍停在 11.5 的状态"):
+            self.assertIn(kw, self.s288, f"28.8 须写明范围边界「{kw}」")
+        # 清单单独决定 11.12 的读数：按现规则记、写明不影响计数、规则仍待用户
+        for kw in ("44 条全部在弃用期限清单里，清单外 0 条", "它会读成 CLEAN", "按现规则记 DIRTY", "这个差别不影响当前计数",
+                   "规则是否修订仍待用户决定", "不再有「Upcoming deprecations」小节", "没有核实"):
+            self.assertIn(kw, self.s288, f"28.8 缺「{kw}」")
+        # 兼容记录：清单消失不等于已移除，搜索区分不了两种情况须写明
+        for kw in ("doctor-pre-july-retired-state", "这不能说明这条兼容记录已被移除", "区分不了「还在」与「已移除」",
+                   "仍留给开窗前的完整评估"):
+            self.assertIn(kw, self.s288, f"28.8 缺「{kw}」")
+
+    def test_protocol_table_rows_and_head(self):
+        s204 = _slice(self.doc, "### 20.4", "## 第二十一节")
+        expect = {
+            "2026.11.11": "| **8** | 0 | 7 | **8** | **8** |",
+            "2026.11.12": "| **38** | 8 | 85 | **46** | **134** |",
+            "2026.11.13": "| **75** | 29 | 540 | **104** | **363** |",
+            "2026.12.1": "| **14** | 21 | 816 | **35** | **32** |",
+            "2026.12.2": "| **12** | 2 | 35 | **14** | **33** |",
+        }
+        for ver, cells in expect.items():
+            rows = [l for l in s204.splitlines() if l.startswith(f"| **{ver}**（2026-12-04 机械读数）")]
+            self.assertEqual(len(rows), 1, f"20.4 表须追加 {ver} 一行")
+            self.assertIn(cells, rows[0])
+            self.assertNotIn("✅ CLEAN", rows[0])
+        for kw in ("2026.11.11 / 11.12 / 11.13 / 12.1 / 12.2 机械读数：2026-12-04", "上游 latest **2026.12.2**",
+                   "11.11–12.2 机械读数见 28.8", "12-04 读数 59/75", "11.11 / 12.1 / 12.2 不可判", "连续干净计数 **0/2**"):
+            self.assertIn(kw, self.head, f"头部须同步「{kw}」")
+
+    def _run(self, cl):
+        TestCriterion1ProtocolBehavior.setUpClass()
+        return TestCriterion1ProtocolBehavior._run(TestCriterion1ProtocolBehavior, cl)
+
+    def test_list_only_dirty_on_a_release_decidable_by_inline_refs(self):
+        """11.12 形态：语义量 46 < 100、行内引用 134 ≥ 50 → 可判；其余内容不含迁移字样，44 条清单行让它读成 DIRTY 44。"""
+        dep = "\n".join(
+            f"- `doctor-record-{i}` — 2026-11-29: canonical SQLite state {i} ([migration guide](https://docs.example/{i}))."
+            for i in range(44))
+        narr = "\n".join(
+            f"- **Topic {i}:** fix thing. (#{400000 + 4 * i}, #{400001 + 4 * i}, #{400002 + 4 * i}, #{400003 + 4 * i})"
+            for i in range(33))
+        narr += "\n" + "\n".join(f"- **Topic x{i}:** small fix. (#{410000 + i})" for i in range(2))
+        narr += "\n" + "\n".join(f"- **Topic y{i}:** wording only." for i in range(3))
+        rec = "\n".join(f"- **PR #{420000 + i}** Authored by @someone." for i in range(8))
+        rec += "\n" + "\n".join(f"- **PR #{430000 + i}**" for i in range(85))
+        base = f"# Changelog\n\n## 2026.11.12\n\n### Fixes\n\n{narr}\n\n"
+        tail = f"### Complete contribution record\n\n{rec}\n"
+        rc, out = self._run(base + tail)
+        self.assertEqual(rc, 0, "对照组：不带清单必须读成 CLEAN\n" + out)
+        self.assertRegex(out, r"(?m)^semantic_entries=46 narrative=38 described_pr=8 bare_pr=85 inline_pr_refs=134$")
+        rc, out = self._run(base + f"### Upcoming deprecations\n\n{dep}\n\n" + tail)
+        self.assertEqual(rc, 2, out)
+        self.assertIn("migration_hits=44", out)
+
+    def test_large_release_with_thin_notes_is_not_decidable(self):
+        """12.1 形态：837 个 PR、叙述 14 条、行内 32 个引用、整份不含迁移字样 → rc=3，不得读成 CLEAN。"""
+        narr = "\n".join(f"- **Topic {i}.** Fix thing. (#{500000 + 2 * i}, #{500001 + 2 * i})" for i in range(14))
+        narr += "\nplain paragraph (#510000, #510001, #510002, #510003)"
+        rec = "\n".join(f"- **PR #{520000 + i}** Authored by @someone." for i in range(21))
+        rec += "\n" + "\n".join(f"- **PR #{530000 + i}**" for i in range(816))
+        cl = f"# Changelog\n\n## 2026.12.1\n\n### Highlights\n\n{narr}\n\n### Complete contribution record\n\n{rec}\n"
+        rc, out = self._run(cl)
+        self.assertEqual(rc, 3, out)
+        self.assertRegex(out, r"(?m)^semantic_entries=35 narrative=14 described_pr=21 bare_pr=816 inline_pr_refs=32$")
+        self.assertNotIn("VERDICT=CLEAN", out)
+
+    def test_last_eval_date_not_reset_and_config_head(self):
+        with open(os.path.join(self.root, "check_upgrade.sh"), encoding="utf-8") as f:
+            src = f.read()
+        m = re.search(r'LAST_EVAL_DATE="\$\{OPENCLAW_LAST_EVAL_DATE:-(\d{4}-\d{2}-\d{2})\}"', src)
+        self.assertEqual(m.group(1), "2026-11-19", "机械读数不重置正式评估日期")
+        with open(os.path.join(self.root, "docs", "config.md"), encoding="utf-8") as f:
+            head = "\n".join(f.read().splitlines()[:6])
+        for kw in ("2026.11.11 / 11.12 / 11.13 / 12.1 / 12.2 机械读数（2026-12-04", "28.8", "11.11、12.1、12.2 不可判",
+                   "59/75", "不再带弃用期限清单小节"):
             self.assertIn(kw, head, f"docs/config.md 头行缺「{kw}」")
 
 
