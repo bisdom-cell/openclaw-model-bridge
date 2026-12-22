@@ -39,8 +39,9 @@ _PROD_LIKE_ENV = {
     # V37.9.381: 2026-11-09 生产 env 形态 — Ark key 被 Volcengine 停用后主力切 doubao_21_tokenhub,
     # ARK_21_API_KEY / ARK_21_ENDPOINT_ID / ARK_API_KEY / ARK_ENDPOINT_ID 从两 plist 删除
     # (switch_primary.py 实录), FALLBACK_ORDER 生产值不含 doubao_21
-    "FALLBACK_ORDER": "deepseek_full,doubao_21_tokenhub,deepseek,qwen",
-    "PROVIDER": "doubao_21_tokenhub",
+    # V37.9.394 (2026-12-22): 主力切到 deepseek_flash，doubao_21_tokenhub 排到 fallback 首位
+    "FALLBACK_ORDER": "doubao_21_tokenhub,deepseek_full,deepseek,qwen",
+    "PROVIDER": "deepseek_flash",
     "FALLBACK_PROVIDER": "deepseek_full",
     "DEEPSEEK_FULL_API_KEY": "test-fake-key",
     "DEEPSEEK_API_KEY": "test-fake-key",
@@ -51,7 +52,7 @@ _PROD_LIKE_ENV = {
     # V37.9.345: doubao 槽位改名 (DOUBAO_API_KEY → DOUBAO_21_TOKENHUB_API_KEY)
     # + 第 13 个 provider kimi_k3 独立 env
     "KIMI_K3_API_KEY": "test-fake-key",
-    # V37.9.393: 第 13 个 provider deepseek_flash 独立 env (PROVIDER 待 Mac Mini 切换确认后再同步)
+    # V37.9.393: 第 13 个 provider deepseek_flash 独立 env
     "DEEPSEEK_FLASH_API_KEY": "test-fake-key",
     "ROUTER_ENFORCE": "on",
 }

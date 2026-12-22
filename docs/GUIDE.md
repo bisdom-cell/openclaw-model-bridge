@@ -195,7 +195,7 @@ The proxy automatically remaps common model hallucinations:
 
 1. **Auth injection** — Adds `Authorization: Bearer $REMOTE_API_KEY` header
 2. **Model ID override** — Forces the correct model ID regardless of what OpenClaw sends
-3. **Multimodal routing** — Capability-aware: image content routes to a vision-capable provider (the current primary doubao_21_tokenhub is natively multimodal; list-content is stripped to plain text only for text-only providers)
+3. **Multimodal routing** — Capability-aware: image content routes to a vision-capable provider (the current primary deepseek_flash is natively multimodal; a text-only primary hands image requests to the first vision-capable fallback (V37.9.393); list-content is stripped to plain text only for text-only providers)
 4. **Parameter filtering** — Only forwards parameters the remote API actually supports
 5. **User-Agent spoofing** — Sets `User-Agent: curl/8.0` to avoid bot-blocking
 6. **Fallback degradation** — Auto-switches down the `FALLBACK_ORDER` chain (deepseek_full → doubao_21_tokenhub → deepseek → qwen) when the primary provider fails (V37.9.218; Gemini retired from the chain, HK geo-block)

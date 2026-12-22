@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 09:18:22",
-  "updated_by": "full_regression",
+  "updated": "2026-12-22 09:34:15",
+  "updated_by": "claude_code",
   "priorities": [
     {
       "task": "【宪法·研究攻关 #1】机械化人眼 — LLM-Observer（凌驾功能添加,服务'世界顶级大模型系统专家'初始目标）",
@@ -79,6 +79,11 @@
     }
   ],
   "recent_changes": [
+    {
+      "date": "2026-12-22",
+      "what": "生产主力已切到 deepseek_flash（17:28，/health 核对通过，preflight --full 86/0/1）；文档现态与生产形态测试夹具同步；VERSION 不变",
+      "by": "claude_code"
+    },
     {
       "date": "2026-12-22",
       "what": "V37.9.394 DeepSeek V4.1 Flash Mac Mini 探针结果入库：text/tool_calling/vision/reasoning 实测通过 → feature_verified；能看图、默认带思考且接受 thinking:disabled（已声明 reasoning_off_body）；streaming/json_mode 未测。VERSION 0.37.9.198→0.37.9.199。生产 PROVIDER 待用户 switch",
@@ -172,11 +177,6 @@
     {
       "date": "2026-10-27",
       "what": "V37.9.375 OpenClaw 第十六次升级评估（eval doc 第二十七节）：2026.10.6 / 10.7 触发；判据 ❌🔴❌——③ 由 ✅ 变 ❌（10.6 起 engines >=24.22.1 <25 || >=26.12.1，根因 Node 2026-10 安全发布 eMudhra 被攻破密钥非 SQLite；启动守卫 + update 预检执行），Mac Mini 26.5.0 区间外 → 行动 brew upgrade node 不等开窗；① 10.6 DIRTY 4 / 10.7 DIRTY 1 计数仍 0；② 3.64 / 1.79 天 🔴 4 周窗 2.5/周；dist 七个门控函数 10.5↔10.7 逐字同 + docs 对比 4 条 → 无新默认自主行为前置 C 仍 18；26.6 升级路径文档对比首次执行桥接 2026.9.5 未变；tripwire 41/50。守卫 336: 121→132（+Sixteenth 11，含 27.5 Node 核对命令假 node 两向真跑），sabotage 八连开火；LAST_EVAL_DATE 10-27；VERSION 0.37.9.188 不变",
-      "by": "claude_code"
-    },
-    {
-      "date": "2026-10-27",
-      "what": "WhatsApp 第二次建连阶段终止 triage（用户转发 08:30 告警 116 次掉线）：10-24 22:44 HKT 408 握手超时 → 4.27 isRetryableAuthUnstableError 只认 auth-unstable → stopped（与 10-20 405 同路径）；跨周末 58h 无人处理；V37.9.374 告警文案生产生效；处置 restart.sh 不扫码；案例追记 + 用户三选一（人工 / 有界自动 restart / hold 成本）登记 unfinished [82]",
       "by": "claude_code"
     }
   ],
@@ -466,7 +466,7 @@
     "stage": "Stage2: 从系统构建者升级为被社区认可的系统作者",
     "mentor_review": "2026-04-03: 确认Stage1完成，主战场=Agent Runtime Control Plane + Memory Plane，下一步补证据而非功能"
   },
-  "focus": "2026-12-22: V37.9.393 已交付——接入 DeepSeek V4.1 Flash（deepseek_flash，declared）+ adapter 图片改道。待用户：合并后同步 Mac Mini → 写入 DEEPSEEK_FLASH_API_KEY → 跑探针 → 切 PROVIDER=deepseek_flash 并重启 adapter；探针结果回传后翻 verified_*。该 key 已在对话里出现过，稳定后建议轮换。",
+  "focus": "2026-12-22: 生产主力已切到 deepseek_flash（DeepSeek V4.1 Flash @ ai-tokenhub），doubao_21_tokenhub 为首位 fallback。待观察：WhatsApp 文字与图片实测；几天内批量产出是否出现拒答文案；流式与 JSON 模式未测。待清理：Mac Mini FALLBACK_ORDER 里已退役的 doubao_21；tools/flash_setup.py 稳定后删除；该 key 已在对话出现过，建议轮换。",
   "notes": "",
   "preferences": [
     "[auto] 常用工具：read(10次)、sessions_spawn(8次)、sessions_history(8次)",
