@@ -22,7 +22,7 @@ WhatsApp / Discord APIs ─► OpenClaw Gateway (:18789)
                               │  [circuit breaker]
                               ▼
                          LLM Providers (HTTPS)
-                         [12 providers, all TLS]
+                         [13 providers, all TLS]
 ```
 
 **All inter-service communication is localhost-only.** No port is exposed to the network.

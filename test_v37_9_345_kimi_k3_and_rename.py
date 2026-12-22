@@ -141,12 +141,12 @@ class TestKimiK3Registration(unittest.TestCase):
     def test_tier_consistency(self):
         self.assertEqual(self.reg.tier_consistency_violations(), [])
 
-    def test_registry_has_12_providers(self):
+    def test_registry_has_13_providers(self):
         names = self.reg.list_names()
-        # V37.9.345: 13 → V37.9.381: Ark 版 doubao_21 退役 → 12 (kimi_k3 仍在)
+        # V37.9.345: 13 → V37.9.381: Ark 版 doubao_21 退役 → 12 → V37.9.393 +deepseek_flash → 13 (kimi_k3 仍在)
         self.assertIn("kimi_k3", names)
-        self.assertEqual(len(names), 12,
-                         f"V37.9.381: 7 built-in + 5 plugins = 12, got {len(names)}: {names}")
+        self.assertEqual(len(names), 13,
+                         f"V37.9.393: 7 built-in + 6 plugins = 13, got {len(names)}: {names}")
 
 
 class TestKeyEnvVendorConsistency(unittest.TestCase):

@@ -26,13 +26,13 @@ from providers import _default_registry, ProviderCapabilities
 class TestProvidersTableLines(unittest.TestCase):
     """providers.py 主矩阵表直出纯函数。"""
 
-    def test_matrix_table_has_header_and_12_providers(self):
+    def test_matrix_table_has_header_and_13_providers(self):
         lines = _default_registry.matrix_table_lines()
         self.assertTrue(lines[0].startswith("| Provider | Models |"))
         self.assertTrue(lines[1].startswith("|---"))
         # 12 providers (7 built-in + doubao_21_tokenhub + deepseek + deepseek_full
         #                + glm5_coding + kimi_k3 plugins; V37.9.381 Ark 版 doubao_21 退役)
-        self.assertEqual(len(lines), 2 + 12)
+        self.assertEqual(len(lines), 2 + 13)
 
     def test_matrix_table_contains_qwen_and_doubao(self):
         text = "\n".join(_default_registry.matrix_table_lines())
@@ -154,11 +154,11 @@ class TestVerifiableFeaturesDenominator(unittest.TestCase):
 class TestTierTableLines(unittest.TestCase):
     """providers.py 验证档位表直出纯函数（V37.9.146 字段化）。"""
 
-    def test_header_and_12_rows(self):
+    def test_header_and_13_rows(self):
         lines = _default_registry.tier_table_lines()
         self.assertEqual(lines[0], "| Provider | 档位 | 依据 |")
         self.assertTrue(lines[1].startswith("|---"))
-        self.assertEqual(len(lines), 2 + 12)  # header + sep + 12 providers (V37.9.381 -doubao_21 Ark)
+        self.assertEqual(len(lines), 2 + 13)  # header + sep + 12 providers (V37.9.381 -doubao_21 Ark)
 
     def test_qwen_production_observed_doubao_slot_feature_verified_v342(self):
         # 史: V37.9.290 declared → V37.9.291 feature_verified → V37.9.339 Kimi K3 →
@@ -184,7 +184,7 @@ class TestTierTableLines(unittest.TestCase):
         # V37.9.342 doubao 槽位 ai-tokenhub E2E 升档 → 5 (回到 V37.9.217 的 5 个纯 declared)
         # → V37.9.345 新增第 13 个 provider kimi_k3 (declared, 未 E2E) → 6
         # → V37.9.346 kimi_k3 E2E 3/3 升 feature_verified → 5
-        self.assertEqual(len(declared), 5)
+        self.assertEqual(len(declared), 6)  # V37.9.393 +deepseek_flash (declared, 未 E2E)
         for l in declared:
             self.assertIn("能力声明完整 + 合约校验通过，0/N 生产验证（无 API key 配置）", l)
 

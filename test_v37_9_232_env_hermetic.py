@@ -51,6 +51,8 @@ _PROD_LIKE_ENV = {
     # V37.9.345: doubao 槽位改名 (DOUBAO_API_KEY → DOUBAO_21_TOKENHUB_API_KEY)
     # + 第 13 个 provider kimi_k3 独立 env
     "KIMI_K3_API_KEY": "test-fake-key",
+    # V37.9.393: 第 13 个 provider deepseek_flash 独立 env (PROVIDER 待 Mac Mini 切换确认后再同步)
+    "DEEPSEEK_FLASH_API_KEY": "test-fake-key",
     "ROUTER_ENFORCE": "on",
 }
 

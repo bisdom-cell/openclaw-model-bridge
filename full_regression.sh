@@ -194,6 +194,7 @@ if [ -f test_wa_channel_status.py ]; then
 fi
 run_suite "v37_9_379_watchdog_fetch_failed_render (V37.9.379 watchdog fetch_failed 告警只渲染真存在的字段 — 10/14 写入方不写 http_code 致告警出现空括号 (HTTP )；真源码抽状态块跑真 bash + 写入方从源码发现逐一喂 + 反向证据 + dblp/s2 生产端 errors 计数)" "python3 test_v37_9_379_watchdog_fetch_failed_render.py"
 run_suite "v37_9_386_degradation_alert_evidence (V37.9.386 SLO 降级率告警说出原因 — adapter /health 暴露主力最近失败原因 + proxy 降级按去向计数 + slo_checker 违规行同一行带 去向/主力/断路器/原因；血案: 主力 key 停用 12 天告警只有百分比)" "python3 test_v37_9_386_degradation_alert_evidence.py"
+run_suite "v37_9_393_deepseek_flash_vision_reroute (V37.9.393 第 13 个 provider DeepSeek V4.1 Flash + 主力不能看图时带图请求改道到能看图的 fallback，不再剥掉图片让主力作答)" "python3 test_v37_9_393_deepseek_flash_vision_reroute.py"
 run_suite "v37_9_376_wa_bounded_auto_restart (V37.9.376 wa_keepalive 有界自动重启 — 10-20 405 / 10-24 408 两次建连终止同一恢复动作，告警轮 linked+stopped 自动 restart.sh 每 6h≤1/24h≤2 次仍告警；parser auto 字段 + 真源码抽函数跑真 bash + 整脚本端到端 + watchdog 契约)" "python3 test_v37_9_376_wa_bounded_auto_restart.py"
 if [ -f test_restart_launchd.py ]; then
     run_suite "restart_launchd (V37.9.13 restart.sh 单一 manager 契约)" "python3 test_restart_launchd.py"
