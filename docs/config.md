@@ -17,14 +17,14 @@
 │  WhatsApp ←→ Gateway (:18789) ←→ Tool Proxy (:5002) ←→ Adapter (:5001) ←→ LLM Providers  │
 │  Discord     [launchd管理]        [策略过滤+监控]       [认证+能力路由]   [13 个: primary=  │
 │              [媒体存储]           [图片base64注入]      [Fallback降级]     PROVIDER env,   │
-│                                                                  现 doubao_21_tokenhub]   │
+│                                                                  现 deepseek_flash]       │
 │                  │                    │                    │                               │
 │                  │               /health ──→ /health       │                               │
 │                  │               /stats (token监控)        │                               │
 │                                                                     │
 │  图片流程：Gateway存储jpg → Proxy检测<media:image> → base64注入       │
 │           → Adapter检测image_url → 能力感知路由到 vision-capable       │
-│             provider（现 primary doubao_21_tokenhub 自身多模态）→ 图片理解 │
+│             provider（现 primary deepseek_flash 自身多模态）→ 图片理解     │
 └──────────────────┼────────────────────┼────────────────────┼────────────────────────┘
                    │                    │                    │
 ┌──────────────────▼────────────────────▼────────────────────▼────────────────────────┐
@@ -106,7 +106,7 @@
 | OpenClaw Gateway | 18789 | 全局安装 (npm) | WhatsApp接入、**媒体存储**、工具执行、会话管理 | launchd (KeepAlive) |
 | Tool Proxy | 5002 | ~/tool_proxy.py + ~/proxy_filters.py | HTTP层 + 策略层：工具过滤、**图片base64注入**、**自定义工具注入+拦截**（data_clean+search_kb）、Schema简化、参数修复、SSE转换、截断、token监控 | launchd plist |
 | Adapter | 5001 | ~/adapter.py | 多Provider转发、认证、**能力感知多模态路由**、Fallback降级 | launchd plist |
-| LLM Providers | - | providers.py + providers.d/ | **13 个 provider（7 built-in + 6 plugins，V37.9.393 +`deepseek_flash` = DeepSeek V4.1 Flash @ ai-tokenhub，declared 待 Mac Mini 探针，通过后切为主力）**；primary 由 `PROVIDER` env 决定（现 doubao_21_tokenhub = Doubao Seed 2.1 Pro @ ai-tokenhub，V37.9.381；方舟版 doubao_21 的 key 2026-10-28 被停用后退役）；fallback 链 `FALLBACK_ORDER`（deepseek_full→doubao_21_tokenhub→deepseek→qwen，primary 自动排除 → 实际 deepseek_full→deepseek→qwen）；Qwen3 端点走 `REMOTE_BASE_URL` env | 外部服务 |
+| LLM Providers | - | providers.py + providers.d/ | **13 个 provider（7 built-in + 6 plugins，V37.9.393 +`deepseek_flash` = DeepSeek V4.1 Flash @ ai-tokenhub，V37.9.394 探针后 feature_verified 并切为主力）**；primary 由 `PROVIDER` env 决定（现 deepseek_flash，V37.9.394；此前 doubao_21_tokenhub = Doubao Seed 2.1 Pro @ ai-tokenhub，V37.9.381；方舟版 doubao_21 的 key 2026-10-28 被停用后退役）；fallback 链 `FALLBACK_ORDER`（deepseek_full→doubao_21_tokenhub→deepseek→qwen，primary 自动排除 → 实际 deepseek_full→deepseek→qwen）；Qwen3 端点走 `REMOTE_BASE_URL` env | 外部服务 |
 ---
 ## 二、关键文件清单
 | 文件 | 路径 | 用途 |
@@ -165,16 +165,16 @@
 ---
 ## 三、远程GPU API
 > ⚠️ 身份注（V37.9.222 起）：本节的 Qwen3 端点现为 **fallback 链末位兜底**，不再是 primary。
-> primary 由 adapter 的 `PROVIDER` env 决定（现 doubao_21_tokenhub，ai-tokenhub；V37.9.381 起）。
+> primary 由 adapter 的 `PROVIDER` env 决定（现 deepseek_flash = DeepSeek V4.1 Flash @ ai-tokenhub，V37.9.394 2026-12-22 起；此前 doubao_21_tokenhub，现为首位 fallback）。
 
 | 项目 | 值 |
 |------|------|
 | Endpoint | 走 env `REMOTE_BASE_URL`（V37.9.211 服务器重装后为裸 IP，不入库；公开 fallback base = hkagentx.hkopenlab.com） |
 | API Key | 通过环境变量 `$REMOTE_API_KEY` 读取 |
 | 文本模型 | Qwen3-235B-A22B-Instruct-2507-W8A8（235B, W8A8量化, 262K context） |
-| **视觉模型** | **Qwen2.5-VL-72B-Instruct（72B, 同endpoint同API Key；image 请求由 adapter 按 provider 能力路由——primary doubao_21_tokenhub 原生多模态，qwen VL 为 fallback 链上唯一的 vision 候选）** |
+| **视觉模型** | **Qwen2.5-VL-72B-Instruct（72B, 同endpoint同API Key；image 请求由 adapter 按 provider 能力路由——primary deepseek_flash 原生多模态；fallback 链上能看图的有 doubao_21_tokenhub 与 qwen VL）** |
 | 请求体限制 | ~280KB |
-| **多模态路由** | **Adapter 能力感知路由：image_url → vision-capable provider（现 primary doubao_21_tokenhub 自身多模态）；纯文本 → primary** |
+| **多模态路由** | **Adapter 能力感知路由：image_url → vision-capable provider（现 primary deepseek_flash 自身多模态；主力不能看图时交给 fallback 链里第一个能看图的 provider，V37.9.393）；纯文本 → primary** |
 ### ⚠️ 模型ID使用规则
 | 文件 | 使用哪种ID |
 |------|-----------|
@@ -182,7 +182,7 @@
 | tool_proxy.py | 裸ID（无前缀） |
 | openclaw.json agents.defaults.model.primary | **带 qwen-local/ 前缀**（孤立session需要前缀路由） |
 | jobs.json payload.model | **不指定**（继承openclaw.json默认值） |
-### 模型ID变更应急流程（适用于 qwen fallback 端点；primary doubao_21_tokenhub 的模型名变更走 providers.d/ 插件）
+### 模型ID变更应急流程（适用于 qwen fallback 端点；primary deepseek_flash 的模型名变更走 providers.d/ 插件）
 ```bash
 # 步骤1：查询远端当前模型ID（过滤Qwen3）
 curl -s "${REMOTE_BASE_URL:-https://hkagentx.hkopenlab.com/v1}/models" \
@@ -458,7 +458,7 @@ FORCE_SYSTEM = """你是Wei，一个专业AI助手。身份已完全确认，onb
 
 > 💡 **路由标签注（V37.9.312）**：下方 `qwen-local/...` 是 OpenClaw 的 **provider 路由标签**，
 > 指向本地 Tool Proxy(:5002) 链路——它不代表实际服务模型。真正的 primary 由 adapter 的
-> `PROVIDER` env 决定（现 doubao_21_tokenhub，V37.9.381）。改 primary 不需要动 openclaw.json。
+> `PROVIDER` env 决定（现 deepseek_flash，V37.9.394）。改 primary 不需要动 openclaw.json。
 ```json
 {
   "models": {

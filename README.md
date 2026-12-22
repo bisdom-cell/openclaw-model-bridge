@@ -68,7 +68,7 @@ Layer 3 is not product clutter — it is the **production evidence** for layers 
                          · image base64 inject · SLO metrics · incident snapshots]
      → Adapter :5001    [12-provider routing · capability-aware multimodal (text + vision)
                          · circuit breaker + fallback]
-     → LLM: Doubao Seed 2.1 Pro via ai-tokenhub primary (PROVIDER env) → DeepSeek-V4-Pro GA / DeepSeek-V4-Pro quantized / Qwen3-235B fallback (13 providers, all OpenAI-compatible; GLM-5.3 coding on-demand via ?provider=glm5_coding)
+     → LLM: DeepSeek V4.1 Flash via ai-tokenhub primary (PROVIDER env) → Doubao Seed 2.1 Pro / DeepSeek-V4-Pro GA / DeepSeek-V4-Pro quantized / Qwen3-235B fallback (13 providers, all OpenAI-compatible; GLM-5.3 coding on-demand via ?provider=glm5_coding)
 
 ② Memory plane    KB notes/sources → local embedding (384-dim, 0 API call) → RAG (kb_rag.py)
                   media files → Gemini Embedding 2 → semantic search (mm_search.py)
@@ -94,7 +94,7 @@ Layer 3 is not product clutter — it is the **production evidence** for layers 
 | SLO Benchmark | — | `slo_benchmark.py` | SLO compliance — 5 metrics, real production data reports (p95=459ms, 5/5 PASS) |
 | Notifications | — | `notify.sh` | Unified push w/ retry + failure queue — **default Discord** (6 topic channels); WhatsApp rejoins as dual-channel when its 408 rate-limit era ends (V37.9.179) |
 | Local Embedding | — | `local_embed.py` | sentence-transformers (384-dim, 50+ languages), zero API calls |
-| Remote LLM | — | 13 providers | Qwen3-235B / GPT-4o / Gemini 2.5 / Claude Sonnet / Kimi K2.5 / MiniMax M2.7 / GLM-5 / **Doubao Seed 2.1 Pro** (ai-tokenhub, `doubao_21_tokenhub`, primary — V37.9.381 方舟版退役后转正) / **DeepSeek-V4-Pro** (w4a8 + 满血版 ai-tokenhub, V37.9.201/204/216) / **GLM-5.3 coding** (ai-tokenhub, on-demand, V37.9.254→290→339) / **Kimi K3** (ai-tokenhub, feature_verified — V37.9.346/347 E2E text/tool_calling/streaming/reasoning/json_mode) |
+| Remote LLM | — | 13 providers | Qwen3-235B / GPT-4o / Gemini 2.5 / Claude Sonnet / Kimi K2.5 / MiniMax M2.7 / GLM-5 / **DeepSeek V4.1 Flash** (ai-tokenhub, `deepseek_flash`, primary — V37.9.394, 2026-12-22) / **Doubao Seed 2.1 Pro** (ai-tokenhub, `doubao_21_tokenhub`, 首位 fallback — V37.9.381→394 曾为主力) / **DeepSeek-V4-Pro** (w4a8 + 满血版 ai-tokenhub, V37.9.201/204/216) / **GLM-5.3 coding** (ai-tokenhub, on-demand, V37.9.254→290→339) / **Kimi K3** (ai-tokenhub, feature_verified — V37.9.346/347 E2E text/tool_calling/streaming/reasoning/json_mode) |
 
 ## Supported Providers (13)
 

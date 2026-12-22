@@ -1,7 +1,7 @@
 # Provider Compatibility Matrix
 
 > 数据真理源：`providers.py`（`python3 providers.py` 人读 / `--json` 机读 / `--capability-matrix` 能力矩阵直出 / `--tier-matrix` 验证档位直出）| 最后刷新：2026-09-09（v37.9.352）
-> **13 Providers**（7 built-in + 6 plugins：DeepSeek V4.1 Flash @ ai-tokenhub（V37.9.393 新增，declared 待探针）+ Doubao Seed 2.1 Pro @ ai-tokenhub（主力）+ DeepSeek×2 + GLM-5.3 coding + Kimi K3；方舟版 Doubao 2.1 V37.9.381 退役）。**漂移防护已接入（V37.9.143 → V37.9.146）**：本文档的三张机器表（"支持的 Provider" + "验证档位" + "能力矩阵"）由 `gen_compat_matrix.py --check` 在 full_regression doc-drift 层守卫，漂移时 CI 失败；`--fix` 一键重写。人工段落（Fallback 路径 / 添加新 Provider / 工具模式验证）不参与机器比对。
+> **13 Providers**（7 built-in + 6 plugins：DeepSeek V4.1 Flash @ ai-tokenhub（主力，V37.9.394）+ Doubao Seed 2.1 Pro @ ai-tokenhub（首位 fallback）+ DeepSeek×2 + GLM-5.3 coding + Kimi K3；方舟版 Doubao 2.1 V37.9.381 退役）。**漂移防护已接入（V37.9.143 → V37.9.146）**：本文档的三张机器表（"支持的 Provider" + "验证档位" + "能力矩阵"）由 `gen_compat_matrix.py --check` 在 full_regression doc-drift 层守卫，漂移时 CI 失败；`--fix` 一键重写。人工段落（Fallback 路径 / 添加新 Provider / 工具模式验证）不参与机器比对。
 
 ---
 
