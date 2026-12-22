@@ -184,7 +184,7 @@ class TestTierTableLines(unittest.TestCase):
         # V37.9.342 doubao 槽位 ai-tokenhub E2E 升档 → 5 (回到 V37.9.217 的 5 个纯 declared)
         # → V37.9.345 新增第 13 个 provider kimi_k3 (declared, 未 E2E) → 6
         # → V37.9.346 kimi_k3 E2E 3/3 升 feature_verified → 5
-        self.assertEqual(len(declared), 6)  # V37.9.393 +deepseek_flash (declared, 未 E2E)
+        self.assertEqual(len(declared), 5)  # V37.9.393 +deepseek_flash → 6; V37.9.394 探针升 feature_verified → 5
         for l in declared:
             self.assertIn("能力声明完整 + 合约校验通过，0/N 生产验证（无 API key 配置）", l)
 

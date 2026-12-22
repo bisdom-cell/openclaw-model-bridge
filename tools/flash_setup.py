@@ -187,6 +187,11 @@ def cmd_probe():
     if text_ok and batch_ok and tool_ok and not reasons and not slow:
         print("结论: 可以切换（跑 switch 步骤）。带图请求" + ("主力自己能处理，但须先把输出发给 Claude 补上看图声明" if vis_ok else "会改道给 fallback 链里能看图的 provider"))
         return 0
+    plug = os.path.join(HOME, "providers.d", "deepseek_flash_provider.py")
+    declared_off = os.path.isfile(plug) and 'reasoning_off_body = {"thinking"' in open(plug, encoding="utf-8").read()
+    if text_ok and batch_ok and tool_ok and reasons and off_ok and declared_off and not slow:
+        print("结论: 可以切换（跑 switch 步骤）。模型默认带思考，运行目录里的插件已声明关思考，批量请求会带上它")
+        return 0
     if text_ok and batch_ok and tool_ok and reasons:
         print("结论: 先不要切换。模型默认带思考，须先在插件里补上关思考声明，否则批量任务会变慢。把整段输出发给 Claude")
         return 3

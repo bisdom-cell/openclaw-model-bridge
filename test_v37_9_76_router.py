@@ -104,8 +104,10 @@ class TestFindBestProvider(unittest.TestCase):
             required={"text": True}, prefer=["reasoning"],
             exclude=["doubao_21_tokenhub"], require_available=False
         )
-        self.assertEqual(chosen_reasoning_path.name, "kimi_k3",
-                         "V37.9.381: exclude doubao_21_tokenhub + prefer reasoning → kimi_k3")
+        # V37.9.394: deepseek_flash 探针后与 doubao_21_tokenhub 同分 (稳定排序先注册者胜),
+        # 排除 doubao_21_tokenhub 后它是下一个 reasoning 赢家, 高于 kimi_k3
+        self.assertEqual(chosen_reasoning_path.name, "deepseek_flash",
+                         "V37.9.394: exclude doubao_21_tokenhub + prefer reasoning → deepseek_flash")
         # V37.9.381: 反向 — 排除 kimi_k3 后, 下一个 reasoning 赢家 = doubao_21_tokenhub (V37.9.382 起 14+10)
         chosen_next = self.registry.find_best_provider(
             required={"text": True}, prefer=["reasoning"],
@@ -222,8 +224,8 @@ class TestRouterDecideModule(unittest.TestCase):
         )
         self.assertNotEqual(record["chosen"], "doubao_21_tokenhub",
                             "V37.9.76: exclude doubao → chosen != doubao")
-        # V37.9.381: 排除 doubao_21_tokenhub 后 kimi_k3 (13+10) 是 next pick
-        self.assertEqual(record["chosen"], "kimi_k3")
+        # V37.9.394: 排除 doubao_21_tokenhub 后 deepseek_flash 是 next pick (此前 kimi_k3)
+        self.assertEqual(record["chosen"], "deepseek_flash")
 
     def test_decide_with_profile_override(self):
         """profile_override 覆盖 registry — 用于测试不依赖 yaml."""
@@ -376,7 +378,7 @@ class TestRouterDecideCli(unittest.TestCase):
                       "V37.9.76 MR-11: log 写 stderr 留诊断")
 
     def test_cli_exclude_param(self):
-        """CLI --exclude doubao_21_tokenhub → chosen=kimi_k3 (V37.9.381)。"""
+        """CLI --exclude doubao_21_tokenhub → chosen=deepseek_flash (V37.9.394)。"""
         result = subprocess.run(
             ["python3", os.path.join(_REPO_ROOT, "router_decide.py"),
              "--job-id", "kb_dream", "--exclude", "doubao_21_tokenhub", "--no-log"],
@@ -384,7 +386,7 @@ class TestRouterDecideCli(unittest.TestCase):
             env={**os.environ, "PYTHONPATH": _REPO_ROOT},
         )
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout.strip(), "kimi_k3")
+        self.assertEqual(result.stdout.strip(), "deepseek_flash")
 
 
 class TestJobsRegistrySchemaExtension(unittest.TestCase):

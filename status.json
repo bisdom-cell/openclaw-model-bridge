@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 08:44:23",
-  "updated_by": "security_score",
+  "updated": "2026-12-22 09:18:22",
+  "updated_by": "full_regression",
   "priorities": [
     {
       "task": "【宪法·研究攻关 #1】机械化人眼 — LLM-Observer（凌驾功能添加,服务'世界顶级大模型系统专家'初始目标）",
@@ -79,6 +79,11 @@
     }
   ],
   "recent_changes": [
+    {
+      "date": "2026-12-22",
+      "what": "V37.9.394 DeepSeek V4.1 Flash Mac Mini 探针结果入库：text/tool_calling/vision/reasoning 实测通过 → feature_verified；能看图、默认带思考且接受 thinking:disabled（已声明 reasoning_off_body）；streaming/json_mode 未测。VERSION 0.37.9.198→0.37.9.199。生产 PROVIDER 待用户 switch",
+      "by": "claude_code"
+    },
     {
       "date": "2026-12-22",
       "what": "V37.9.393 接入 DeepSeek V4.1 Flash（第 13 个 provider deepseek_flash，deepseek-v4-1-flash-261214 @ ai-tokenhub，env DEEPSEEK_FLASH_API_KEY，declared 未实测）+ adapter 图片改道（主力不能看图时带图请求交给 fallback 链里能看图的 provider，不再剥图作答）。守卫 19 单测，破坏验证三连开火。VERSION 0.37.9.197→0.37.9.198。生产 PROVIDER 未切，待 Mac Mini 探针",
@@ -173,11 +178,6 @@
       "date": "2026-10-27",
       "what": "WhatsApp 第二次建连阶段终止 triage（用户转发 08:30 告警 116 次掉线）：10-24 22:44 HKT 408 握手超时 → 4.27 isRetryableAuthUnstableError 只认 auth-unstable → stopped（与 10-20 405 同路径）；跨周末 58h 无人处理；V37.9.374 告警文案生产生效；处置 restart.sh 不扫码；案例追记 + 用户三选一（人工 / 有界自动 restart / hold 成本）登记 unfinished [82]",
       "by": "claude_code"
-    },
-    {
-      "date": "2026-10-20",
-      "what": "V37.9.374 WhatsApp 405 停摆 12.5h triage: 02:28 服务端 428 → 4.27 重建连接取 WA 版本号失败静默回退 rc.9 内置旧版本 → 握手 405 → 建连阶段失败不重试直接 stopped（上游 openclaw#125673 未修, 10.5 同路径）。用户 curl 版本号源可达 → restart.sh → connected（H1 坐实）。修: wa_channel_status.py 加 action 段（not linked/401/403/419/logged out → login, 其余 → restart）, wa_keepalive 告警按状态给恢复建议（未知值落重启）; 案例 whatsapp_405_setup_failure_terminal_case.md; test_wa_channel_status 46→57",
-      "by": "claude_code"
     }
   ],
   "feedback": [
@@ -226,7 +226,7 @@
     "security_score": "98/100 (98.0%)",
     "text_index": "15011 chunks, 277/282 files (98%), 277 stale, 9h ago, 22516KB",
     "slo": {
-      "checked_at": "2026-12-22 08:34:46",
+      "checked_at": "2026-12-22 09:09:06",
       "all_ok": true,
       "judged_count": 1,
       "na_count": 4,
@@ -394,14 +394,14 @@
   },
   "quality": {
     "security_score": 98,
-    "test_count": 6972,
-    "last_regression": "2026-12-22 08:43 pass",
+    "test_count": 6973,
+    "last_regression": "2026-12-22 09:18 pass",
     "coverage_pct": 0,
     "security_score_time": "2026-07-20 01:07",
     "test_suites": 210,
     "governance_invariants": "91/91",
     "governance_checks": "746/760",
-    "version": "0.37.9.198",
+    "version": "0.37.9.199",
     "observer": {}
   },
   "incidents": [
