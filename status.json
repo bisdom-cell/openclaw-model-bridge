@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 09:59:54",
-  "updated_by": "claude_code",
+  "updated": "2026-12-22 10:22:14",
+  "updated_by": "full_regression",
   "priorities": [
     {
       "task": "【宪法·研究攻关 #1】机械化人眼 — LLM-Observer（凌驾功能添加,服务'世界顶级大模型系统专家'初始目标）",
@@ -226,7 +226,7 @@
     "security_score": "98/100 (98.0%)",
     "text_index": "15011 chunks, 277/282 files (98%), 277 stale, 9h ago, 22516KB",
     "slo": {
-      "checked_at": "2026-12-22 09:09:06",
+      "checked_at": "2026-12-22 10:12:20",
       "all_ok": true,
       "judged_count": 1,
       "na_count": 4,
@@ -394,14 +394,14 @@
   },
   "quality": {
     "security_score": 98,
-    "test_count": 6973,
-    "last_regression": "2026-12-22 09:18 pass",
+    "test_count": 6977,
+    "last_regression": "2026-12-22 10:21 pass",
     "coverage_pct": 0,
     "security_score_time": "2026-07-20 01:07",
-    "test_suites": 210,
+    "test_suites": 211,
     "governance_invariants": "91/91",
     "governance_checks": "746/760",
-    "version": "0.37.9.199",
+    "version": "0.37.9.200",
     "observer": {}
   },
   "incidents": [
