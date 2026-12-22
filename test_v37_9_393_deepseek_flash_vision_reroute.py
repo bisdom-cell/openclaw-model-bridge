@@ -54,22 +54,33 @@ class TestDeepSeekFlashPlugin(unittest.TestCase):
                 for n in ("deepseek", "deepseek_full", "deepseek_flash")}
         self.assertEqual(len(set(envs.values())), 3, envs)
 
-    def test_declared_tier_nothing_verified(self):
-        """入库时模型一次都没被调用过 —— 不得带任何 verified_* 或更高档位。"""
+    def test_feature_verified_after_probe_v394(self):
+        """V37.9.394 Mac Mini 探针: 只翻实测过的四项, 证据锚定本模型名。"""
         caps = self.p.capabilities
-        self.assertEqual(caps.verification_tier, "declared")
-        for f in ("verified_text", "verified_vision", "verified_tool_calling",
-                  "verified_streaming", "verified_fallback", "verified_reasoning"):
-            self.assertFalse(getattr(caps, f), f)
+        self.assertEqual(caps.verification_tier, "feature_verified")
+        for f in ("verified_text", "verified_vision", "verified_tool_calling", "verified_reasoning"):
+            self.assertTrue(getattr(caps, f), f)
+        self.assertIn("deepseek-v4-1-flash-261214", caps.tier_evidence)
+        self.assertIn("V37.9.394", caps.tier_evidence)
         self.assertEqual(self.reg.tier_consistency_violations(), [])
 
-    def test_untested_capabilities_not_declared(self):
+    def test_unprobed_items_stay_unverified_v394(self):
+        """探针没测的不随手标绿: streaming / 生产 fallback / json_mode。"""
         caps = self.p.capabilities
-        self.assertFalse(caps.vision)
-        self.assertFalse(caps.reasoning)
+        self.assertFalse(caps.verified_streaming)
+        self.assertFalse(caps.verified_fallback)
         self.assertFalse(caps.json_mode)
-        self.assertIsNone(self.p.reasoning_off_body)
-        self.assertEqual(self.p.to_legacy_dict().get("vl_model_id", ""), "")
+
+    def test_probe_findings_declared_v394(self):
+        """能看图 → 单模型多模态 (vl_model_id = 自身); 默认带思考 → 必须声明关思考片段,
+        否则作主力时批量请求带思考跑 (V37.9.220)。"""
+        caps = self.p.capabilities
+        self.assertTrue(caps.vision)
+        self.assertTrue(caps.reasoning)
+        self.assertEqual(self.p.reasoning_off_body, {"thinking": {"type": "disabled"}})
+        legacy = self.p.to_legacy_dict()
+        self.assertEqual(legacy.get("vl_model_id"), "deepseek-v4-1-flash-261214")
+        self.assertEqual(legacy.get("reasoning_off_body"), {"thinking": {"type": "disabled"}})
 
     def test_unavailable_without_key(self):
         saved = os.environ.pop("DEEPSEEK_FLASH_API_KEY", None)

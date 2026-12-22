@@ -30,6 +30,7 @@
     ],
     "fallback_chain": [
       "doubao_21_tokenhub",
+      "deepseek_flash",
       "gemini",
       "openai",
       "kimi",
@@ -39,8 +40,7 @@
       "kimi_k3",
       "deepseek",
       "deepseek_full",
-      "glm5_coding",
-      "deepseek_flash"
+      "glm5_coding"
     ],
     "best_for_text_prefer_reasoning": "doubao_21_tokenhub",
     "policy": {
@@ -52,8 +52,8 @@
     "provider_count": 13,
     "step_timings_ms": {
       "provider_registry": 21,
-      "tool_governance": 37,
-      "policy_ontology": 9
+      "tool_governance": 46,
+      "policy_ontology": 8
     }
   }
 }
