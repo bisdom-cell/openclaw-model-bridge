@@ -832,7 +832,7 @@ class TestVerifyProvidersToAdapterIntegration(unittest.TestCase):
         # V37.9.345: + kimi_k3 → declared 集合 13 个 (7 built-in + 6 真插件)
         all_known = {"qwen", "openai", "gemini", "claude", "kimi", "minimax", "glm",
                      "doubao_21_tokenhub", "deepseek", "deepseek_full", "doubao_21",
-                     "glm5_coding", "kimi_k3"}
+                     "glm5_coding", "kimi_k3", "deepseek_flash"}
         body = json.dumps({
             "provider": "qwen",
             "fallback": "gemini",

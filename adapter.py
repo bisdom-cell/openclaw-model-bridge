@@ -287,6 +287,21 @@ except ImportError:
     classify_complexity = None
 
 
+def _vision_fallback_ready(is_override):
+    """V37.9.393 图片改道的前提（纯函数，可单测）。
+
+    默认主力不能看图（VL_MODEL_ID 为空）、请求不是 ?provider= 显式 override、且 fallback 链里
+    至少有一个能看图的 provider（带 vl_model_id）时返回 True。此时带图请求保留图片内容，
+    跳过主力，直接交给 fallback 链里第一个能看图的 provider。
+
+    此前的行为：主力不能看图时图片在清洗阶段被剥掉，主力只拿到文字照常作答 ——
+    用户发了图，得到一份没看过图的回答，没有任何报错。
+    fallback 链里没有能看图的 provider 时返回 False，行为与此前逐字相同。
+    """
+    return bool((not VL_MODEL_ID) and (not is_override)
+                and any(fb.get("vl_model_id") for fb in FALLBACK_CHAIN))
+
+
 def _is_batch_workload(clean, has_multimodal, use_model, primary_name):
     """V37.9.222 批量 workload 判定（纯函数，可单测，**独立于 FAST_ROUTE**）。
 
@@ -646,6 +661,8 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
             msgs = body.get("messages", [])
             clean_msgs = []
             has_multimodal = False
+            # V37.9.393: 主力不能看图但 fallback 链里有能看图的 → 保留图片内容, 稍后跳过主力
+            _keep_mm_for_fallback = _vision_fallback_ready(is_override)
             for m in msgs:
                 role = m.get("role", "")
                 content = m.get("content", "")
@@ -655,7 +672,7 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
                         if isinstance(part, dict) and part.get("type") in ("image_url", "image", "audio", "video"):
                             has_multimodal = True
                             break
-                    if has_multimodal and VL_MODEL_ID:
+                    if has_multimodal and (VL_MODEL_ID or _keep_mm_for_fallback):
                         # Keep multimodal content as-is for VL model
                         clean_msg = {"role": role, "content": content}
                     else:
@@ -688,7 +705,8 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
                 use_model = primary_model_id  # override path: 用 router 选的 provider 的 model_id
             else:
                 use_model = VL_MODEL_ID if (has_multimodal and VL_MODEL_ID) else REAL_MODEL_ID
-            if has_multimodal:
+            vision_reroute = has_multimodal and _keep_mm_for_fallback
+            if has_multimodal and not vision_reroute:
                 log(f"{tag}MULTIMODAL detected -> model: {use_model}")
             clean = {"model": use_model, "messages": clean_msgs}
             if "max_tokens" in body:
@@ -757,8 +775,13 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
             if cb_open:
                 log(f"{tag}CIRCUIT BREAKER OPEN: skipping primary, direct fallback chain ({len(FALLBACK_CHAIN)} providers)")
 
+            # V37.9.393 图片改道: 主力不能看图 → 不把请求发给主力 (它看不到图), 直接走 fallback 链。
+            # 不读也不写主力断路器 —— 这不是主力故障。
+            if vision_reroute:
+                log(f"{tag}VISION REROUTE: primary {primary_name} is text-only, image request -> fallback chain")
+
             primary_err = None
-            if not cb_open:
+            if not cb_open and not vision_reroute:
                 try:
                     status, resp_body = _forward_request(url, data, primary_auth, timeout=int(_PRIMARY_TIMEOUT))
                     elapsed = int((time.monotonic() - t0) * 1000)
@@ -786,7 +809,7 @@ class ProxyHandler(http.server.BaseHTTPRequestHandler):
                 return
 
             # --- Fallback chain: try each provider sequentially ---
-            fb_errors = [f"primary: {primary_err or 'circuit open'}"]
+            fb_errors = [f"primary: {primary_err or ('text-only, image request' if vision_reroute else 'circuit open')}"]
             for fb in FALLBACK_CHAIN:
                 # V37.9.218: capability-aware vision fallback — image 请求需要 vision 模型。
                 # 纯文本 provider (无 vl_model_id) 对 image 请求必然失败 → 跳过, 不浪费尝试。

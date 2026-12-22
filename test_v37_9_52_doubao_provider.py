@@ -52,11 +52,11 @@ class TestDoubaoProviderRegistration(unittest.TestCase):
         names = self.providers.get_registry().list_names()
         self.assertIn("doubao_21_tokenhub", names, f"doubao must be registered, got {names}")
 
-    def test_total_provider_count_is_12(self):
+    def test_total_provider_count_is_13(self):
         names = self.providers.get_registry().list_names()
         self.assertEqual(
-            len(names), 12,
-            f"V37.9.381 must have 7 built-in + 5 plugins = 12 providers (Ark 版 doubao_21 退役), "
+            len(names), 13,
+            f"V37.9.381 must have 7 built-in + 6 plugins = 13 providers (V37.9.381 Ark 版 doubao_21 退役 / V37.9.393 +deepseek_flash), "
             f"got {len(names)}: {names}",
         )
 
@@ -228,13 +228,13 @@ class TestModuleReentryGuard(unittest.TestCase):
         self.assertNotIn("No BaseProvider subclass found", result.stdout)
         self.assertNotIn("No BaseProvider subclass found", result.stderr)
 
-    def test_direct_execution_lists_12_providers(self):
+    def test_direct_execution_lists_13_providers(self):
         result = subprocess.run(
             [sys.executable, PROVIDERS_PY],
             capture_output=True, text=True, timeout=30, cwd=REPO_ROOT,
         )
         self.assertEqual(result.returncode, 0)
-        self.assertIn("12 providers", result.stdout)  # V37.9.345 +kimi_k3 / V37.9.381 -doubao_21 Ark
+        self.assertIn("13 providers", result.stdout)  # V37.9.345 +kimi_k3 / V37.9.381 -doubao_21 Ark
         self.assertIn("doubao_21_tokenhub", result.stdout)
         self.assertIn("deepseek", result.stdout)
 

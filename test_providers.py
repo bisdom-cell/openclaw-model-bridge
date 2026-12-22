@@ -150,7 +150,7 @@ class TestVerificationTier(unittest.TestCase):
         self.assertEqual(caps.tier_note, "已退役出 fallback 链")
 
     def test_all_registered_providers_tier_consistent(self):
-        """CI 守卫: 全部 12 provider 的 tier 与 verified_* 一致 (单一真理源不变式)。"""
+        """CI 守卫: 全部 13 provider 的 tier 与 verified_* 一致 (单一真理源不变式)。"""
         from providers import _default_registry
         violations = _default_registry.tier_consistency_violations()
         self.assertEqual(violations, [],
@@ -181,7 +181,7 @@ class TestVerificationTier(unittest.TestCase):
         from providers import _default_registry
         lines = _default_registry.tier_table_lines()
         self.assertEqual(lines[0], "| Provider | 档位 | 依据 |")
-        self.assertEqual(len(lines), 2 + 12)  # header + sep + 12 providers (V37.9.345 +kimi_k3 / V37.9.381 -doubao_21 Ark 退役)
+        self.assertEqual(len(lines), 2 + 13)  # header + sep + 12 providers (V37.9.345 +kimi_k3 / V37.9.381 -doubao_21 Ark 退役)
 
     def test_tier_table_declared_uses_derived_evidence(self):
         from providers import _default_registry, _DECLARED_TIER_EVIDENCE
@@ -371,7 +371,7 @@ class TestProviderRegistry(unittest.TestCase):
         from providers import get_registry
         reg = get_registry()
         # V37.9.381: Ark 版 doubao_21 退役 (key 2026-10-28 被 Volcengine 停用, 主力切 doubao_21_tokenhub) → 12
-        self.assertEqual(len(reg.list_names()), 12)
+        self.assertEqual(len(reg.list_names()), 13)  # V37.9.393 +deepseek_flash
 
     def test_get_existing_provider(self):
         from providers import get_registry
@@ -410,7 +410,7 @@ class TestProviderRegistry(unittest.TestCase):
         # V37.9.201: 9 行 (7 built-in + doubao + deepseek plugins)
         from providers import get_registry
         matrix = get_registry().compatibility_matrix()
-        self.assertEqual(len(matrix), 12)  # V37.9.381 -doubao_21 (Ark 退役)
+        self.assertEqual(len(matrix), 13)  # V37.9.381 -doubao_21 (Ark 退役)
         for row in matrix:
             self.assertIn("provider", row)
             self.assertIn("models", row)
@@ -456,7 +456,7 @@ class TestBackwardCompatibility(unittest.TestCase):
         # V37.9.201: legacy PROVIDERS dict 含 9 entries (7 built-in + doubao + deepseek plugins)
         from providers import PROVIDERS
         self.assertIsInstance(PROVIDERS, dict)
-        self.assertEqual(len(PROVIDERS), 12)  # V37.9.381 -doubao_21 (Ark 退役)
+        self.assertEqual(len(PROVIDERS), 13)  # V37.9.381 -doubao_21 (Ark 退役)
 
     def test_providers_dict_matches_old_format(self):
         """PROVIDERS dict 的格式与旧版 adapter.py 完全一致"""
@@ -578,7 +578,7 @@ class TestCLIOutput(unittest.TestCase):
         data = json.loads(result.stdout)
         self.assertIsInstance(data, list)
         # V37.9.201: 9 行 (7 built-in + doubao + deepseek plugins) → V37.9.381 12 (-doubao_21 Ark 退役)
-        self.assertEqual(len(data), 12)
+        self.assertEqual(len(data), 13)  # V37.9.393 +deepseek_flash
 
 
 class TestChineseProviders(unittest.TestCase):
@@ -1520,7 +1520,7 @@ class TestDefaultRegistryPluginDir(unittest.TestCase):
         # V37.9.201: 不再用 "deepseek" 当 canary — deepseek 已是真插件 (providers.d/deepseek_provider.py)
         self.assertNotIn("custom", names)
         # V37.9.204: 7 built-in + 3 真插件 (doubao + deepseek + deepseek_full) = 10 (_example.* 仍被跳过)
-        self.assertEqual(len(names), 12)  # V37.9.381 -doubao_21 (Ark 退役)
+        self.assertEqual(len(names), 13)  # V37.9.381 -doubao_21 (Ark 退役)
         self.assertIn("doubao_21_tokenhub", names, "doubao 真插件必须加载 (与 _example 被跳过形成对照)")
         self.assertIn("deepseek", names, "V37.9.201 deepseek 真插件必须加载 (providers.d/deepseek_provider.py)")
 
