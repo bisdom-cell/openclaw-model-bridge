@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 10:22:14",
-  "updated_by": "full_regression",
+  "updated": "2026-12-22 13:02:19",
+  "updated_by": "claude_code",
   "priorities": [
     {
       "task": "【宪法·研究攻关 #1】机械化人眼 — LLM-Observer（凌驾功能添加,服务'世界顶级大模型系统专家'初始目标）",
@@ -79,6 +79,11 @@
     }
   ],
   "recent_changes": [
+    {
+      "date": "2026-12-22",
+      "what": "20:30 告警分诊：治理审计 fail = Python 3.15 无 PyYAML（已恢复 760/760）；17:00 Bluesky 502 = 四条退路全失败。Mac Mini 实测 DOUBAO_21_TOKENHUB_API_KEY 与 DEEPSEEK_FULL_API_KEY 均 401 invalid api key（errorCode 10101），deepseek 自建端点 405，qwen 连接超时 → 新主力 deepseek_flash 当前无可用 fallback，expert 后端同一把 key 也不可用。待用户向供应商确认或换 key",
+      "by": "claude_code"
+    },
     {
       "date": "2026-12-22",
       "what": "V37.9.395 体检先报 python3 能否导入 yaml；17:41 auto_deploy 告警根因 = Homebrew python 3.15 抢在系统 python 前且无 PyYAML，用户 brew unlink 已处置",
@@ -172,11 +177,6 @@
     {
       "date": "2026-10-27",
       "what": "V37.9.376 WhatsApp 建连终止有界自动重启（用户决策 b）：parser 5 段 auto 字段 + wa_keepalive 告警轮 _wa_auto_restart 每 6h≤1/24h≤2 先记账后执行 + 结果进告警 + WA_AUTO_RESTART 开关；守卫 35 单测 sabotage 六连；VERSION 0.37.9.188→0.37.9.189",
-      "by": "claude_code"
-    },
-    {
-      "date": "2026-10-27",
-      "what": "V37.9.375 同日后记：Mac Mini brew upgrade node 26.5.0→26.12.1_1 + 27.5 核对命令「在区间」+ restart.sh 三服务健康 → 判据 ③ 我方侧回 ✅；eval doc 27.5 后记 / 前置 A 加注 / 头部待办行收口，纯记录 VERSION 不变",
       "by": "claude_code"
     }
   ],
