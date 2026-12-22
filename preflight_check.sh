@@ -35,6 +35,16 @@ echo ""
 # ── 1. 单元测试 ──────────────────────────────────────────────────────
 echo "📋 1/19 单元测试"
 
+# V37.9.395: 先确认本次运行用到的 python3 能导入 yaml。
+# 2026-12-20 Homebrew 新链接的 python 3.15 排到 /usr/bin/python3 前面且没有 PyYAML，
+# auto_deploy 触发的体检只报「proxy_filters 单测失败」，原因要上机查才知道。
+PY3_EXE=$(command -v python3 2>/dev/null || echo "未找到")
+if python3 -c "import yaml" > /dev/null 2>&1; then
+    pass "python3 可导入 yaml ($PY3_EXE)"
+else
+    fail "python3 无法导入 yaml ($PY3_EXE) — 本轮其余单测失败多半由此引起；若它是 Homebrew 新链接的 python，执行 brew unlink 对应版本后重试"
+fi
+
 if python3 test_tool_proxy.py > /dev/null 2>&1; then
     pass "proxy_filters 单测 (test_tool_proxy.py)"
 else
