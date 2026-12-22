@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 09:34:15",
-  "updated_by": "claude_code",
+  "updated": "2026-12-22 10:22:14",
+  "updated_by": "full_regression",
   "priorities": [
     {
       "task": "【宪法·研究攻关 #1】机械化人眼 — LLM-Observer（凌驾功能添加,服务'世界顶级大模型系统专家'初始目标）",
@@ -79,6 +79,11 @@
     }
   ],
   "recent_changes": [
+    {
+      "date": "2026-12-22",
+      "what": "V37.9.395 体检先报 python3 能否导入 yaml；17:41 auto_deploy 告警根因 = Homebrew python 3.15 抢在系统 python 前且无 PyYAML，用户 brew unlink 已处置",
+      "by": "claude_code"
+    },
     {
       "date": "2026-12-22",
       "what": "生产主力已切到 deepseek_flash（17:28，/health 核对通过，preflight --full 86/0/1）；文档现态与生产形态测试夹具同步；VERSION 不变",
@@ -173,11 +178,6 @@
       "date": "2026-10-27",
       "what": "V37.9.375 同日后记：Mac Mini brew upgrade node 26.5.0→26.12.1_1 + 27.5 核对命令「在区间」+ restart.sh 三服务健康 → 判据 ③ 我方侧回 ✅；eval doc 27.5 后记 / 前置 A 加注 / 头部待办行收口，纯记录 VERSION 不变",
       "by": "claude_code"
-    },
-    {
-      "date": "2026-10-27",
-      "what": "V37.9.375 OpenClaw 第十六次升级评估（eval doc 第二十七节）：2026.10.6 / 10.7 触发；判据 ❌🔴❌——③ 由 ✅ 变 ❌（10.6 起 engines >=24.22.1 <25 || >=26.12.1，根因 Node 2026-10 安全发布 eMudhra 被攻破密钥非 SQLite；启动守卫 + update 预检执行），Mac Mini 26.5.0 区间外 → 行动 brew upgrade node 不等开窗；① 10.6 DIRTY 4 / 10.7 DIRTY 1 计数仍 0；② 3.64 / 1.79 天 🔴 4 周窗 2.5/周；dist 七个门控函数 10.5↔10.7 逐字同 + docs 对比 4 条 → 无新默认自主行为前置 C 仍 18；26.6 升级路径文档对比首次执行桥接 2026.9.5 未变；tripwire 41/50。守卫 336: 121→132（+Sixteenth 11，含 27.5 Node 核对命令假 node 两向真跑），sabotage 八连开火；LAST_EVAL_DATE 10-27；VERSION 0.37.9.188 不变",
-      "by": "claude_code"
     }
   ],
   "feedback": [
@@ -226,7 +226,7 @@
     "security_score": "98/100 (98.0%)",
     "text_index": "15011 chunks, 277/282 files (98%), 277 stale, 9h ago, 22516KB",
     "slo": {
-      "checked_at": "2026-12-22 09:09:06",
+      "checked_at": "2026-12-22 10:12:20",
       "all_ok": true,
       "judged_count": 1,
       "na_count": 4,
@@ -394,14 +394,14 @@
   },
   "quality": {
     "security_score": 98,
-    "test_count": 6973,
-    "last_regression": "2026-12-22 09:18 pass",
+    "test_count": 6977,
+    "last_regression": "2026-12-22 10:21 pass",
     "coverage_pct": 0,
     "security_score_time": "2026-07-20 01:07",
-    "test_suites": 210,
+    "test_suites": 211,
     "governance_invariants": "91/91",
     "governance_checks": "746/760",
-    "version": "0.37.9.199",
+    "version": "0.37.9.200",
     "observer": {}
   },
   "incidents": [
