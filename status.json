@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 10:22:14",
+  "updated": "2027-01-01 11:21:33",
   "updated_by": "full_regression",
   "priorities": [
     {
@@ -79,6 +79,11 @@
     }
   ],
   "recent_changes": [
+    {
+      "date": "2027-01-01",
+      "what": "V37.9.396 Antigravity 接管 Phase 0–1：修复 test_daily_observer.py 2027-01-01 跨年硬编码回归（INV-OBSERVER-001 红灯根治）+ CLAUDE.md changelog 第五轮归档（50 行→docs/changelog.md，734KB→~330KB）+ README/FEATURES/compatibility_matrix Provider 现态同步 + doubao 插件 SyntaxWarning 修复 + status.json 吸收 PR #977 备注与卫生收敛；VERSION 不变",
+      "by": "antigravity"
+    },
     {
       "date": "2026-12-22",
       "what": "V37.9.395 体检先报 python3 能否导入 yaml；17:41 auto_deploy 告警根因 = Homebrew python 3.15 抢在系统 python 前且无 PyYAML，用户 brew unlink 已处置",
@@ -173,11 +178,6 @@
       "date": "2026-10-27",
       "what": "V37.9.376 WhatsApp 建连终止有界自动重启（用户决策 b）：parser 5 段 auto 字段 + wa_keepalive 告警轮 _wa_auto_restart 每 6h≤1/24h≤2 先记账后执行 + 结果进告警 + WA_AUTO_RESTART 开关；守卫 35 单测 sabotage 六连；VERSION 0.37.9.188→0.37.9.189",
       "by": "claude_code"
-    },
-    {
-      "date": "2026-10-27",
-      "what": "V37.9.375 同日后记：Mac Mini brew upgrade node 26.5.0→26.12.1_1 + 27.5 核对命令「在区间」+ restart.sh 三服务健康 → 判据 ③ 我方侧回 ✅；eval doc 27.5 后记 / 前置 A 加注 / 头部待办行收口，纯记录 VERSION 不变",
-      "by": "claude_code"
     }
   ],
   "feedback": [
@@ -219,14 +219,14 @@
     "last_preflight": "pass",
     "last_preflight_time": "2026-04-07 04:00",
     "last_trend_report": "2026-04-04",
-    "model_id": "primary=PROVIDER env (doubao_21 = Doubao Seed 2.1 Pro, V37.9.222 flip); repo snapshot — runtime value refreshed hourly by kb_status_refresh",
+    "model_id": "primary=PROVIDER env (deepseek_flash = DeepSeek V4.1 Flash @ ai-tokenhub, V37.9.394 flip; doubao_21_tokenhub fallback #1); repo snapshot — runtime value refreshed hourly by kb_status_refresh",
     "kb_stats": "240 notes, 16 today, 1805KB sources",
     "stale_jobs": "all_ok",
     "last_refresh": "2026-04-08 13:00",
     "security_score": "98/100 (98.0%)",
     "text_index": "15011 chunks, 277/282 files (98%), 277 stale, 9h ago, 22516KB",
     "slo": {
-      "checked_at": "2026-12-22 10:12:20",
+      "checked_at": "2027-01-01 11:17:25",
       "all_ok": true,
       "judged_count": 1,
       "na_count": 4,
@@ -260,9 +260,20 @@
     }
   },
   "session_context": {
-    "last_session": "2026-12-22",
+    "last_session": "2027-01-01",
     "unfinished": [
-      "【V37.9.393 DeepSeek V4.1 Flash 切主力 · 待 Mac Mini】(a) 合并+同步 (b) 两 plist + .env_shared 写入 DEEPSEEK_FLASH_API_KEY (c) 跑探针: 文字 / 工具调用 / 是否默认带思考与耗时 / thinking:disabled 是否被接受 / 看图 (d) 探针绿后 PROVIDER=deepseek_flash，FALLBACK_ORDER 把 doubao_21_tokenhub 放第一位（承接带图请求），重启 adapter，/health 核对 (e) 结果回传 → 翻 verified_*；若默认带思考须先补 reasoning_off_body 再切（V37.9.220）。key 已在对话出现过，建议稳定后轮换。带图请求改道后会计入降级率，属预期。",
+      {
+        "item": "【外部社区 Issue #835 · 高优待用户确认回复稿 · 2027-01-01 接管审计发现】jwade83 于 2026-07-12 提交 8 起独立单人+Claude 生产系统静默故障映射数据（6/6 上线故障人工发现、0/6 自动化捕获），提供外部 n=2 跨系统证据，目前 0 评论且全仓未引用。待用户确认回复内容后正式致谢回应，并评估是否纳入论文 #1 期刊底稿 v3 / fail_plausible_bench。",
+        "added": "2027-01-01"
+      },
+      {
+        "item": "【OpenClaw 2026.12.3–12.26 机械读数 28.9 + Tripwire 阈值越线（~83/75）· Phase 2 优先】自 12-04 读数 28.8（2026.12.2，59/75）后上游已密集发版至 v2026.12.26（12 月周频 5–7 版，判据 ② 仍 🔴 继续 hold）。需补机械读数 28.9 并由用户决定 VERSION_GAP_TRIPWIRE（现 75）是上调还是接受每周告警，顺带拍板 19.8 协议 28.6 / 28.7 两处规则问题。",
+        "added": "2027-01-01"
+      },
+      {
+        "item": "【V37.9.394 deepseek_flash 切主力后被动观察 · 2026-12-22 生产已切换】主力已切为 deepseek_flash（doubao_21_tokenhub 首位 fallback）。待 Mac Mini 观察与收尾：(a) WhatsApp 文字与图片实测 (b) 批量产出是否出现关思考拒答文案 (c) 流式与 JSON 模式探针 (d) 稳定后按日落法删除一次性脚本 tools/flash_setup.py + 清理 Mac Mini FALLBACK_ORDER 残留 doubao_21 + 轮换对话暴露过的 key。",
+        "added": "2027-01-01"
+      },
       "【2026-07-02 多镜头审计 · 9 findings 全部处置完毕 (V37.9.226-239: 8 修复闭环 + I half-open 登记为可接受设计 tradeoff) · 剩纯 Mac Mini 被动验证】同步+重启 proxy/adapter 后观察: (A) 真 fallback 时 proxy 日志 DEGRADED 行 + proxy_stats.json slo.fallback_count 变真值 (V37.9.229) (C) ls ~/.kb/status.json.lock ~/.kb/audit.jsonl.lock 伴生锁文件出现 (V37.9.238) (E) client 断开时 adapter.log 记 CLIENT GONE 单行非 traceback (V37.9.231/242) (B) streaming 请求撞 parse 异常时 Gateway 收 SSE 而非 content-type 错配 (V37.9.239) (G) last_run_self_critique.json time 本地格式 + watchdog 4h 覆盖 observer (V37.9.230)。完整分诊记录见 CLAUDE.md V37.9.226-239 changelog, 无 dev 剩余动作。",
       "【V37.9.211/212 Qwen3 端点刷新 · adapter ✅ + V37.9.212 ✅ 已并入 main(PR#774, 2026-07-02 dev 核实) · 剩用户 env 动作】剩余非紧急: (A) .env_shared 设新 REMOTE_API_KEY+REMOTE_BASE_URL(cron 直连脚本 health_check 每周报 CURRENT_MODEL/diagnose 用) (C) 🔴 明文 key 建议用完轮换。教训钉死: adapter/proxy 是 launchd job, env 改必须进 plist EnvironmentVariables + bootout/bootstrap(不是 shell export + kickstart)。",
       "【发表策略确立: 期刊优先, 会议不投 (2026-08-14 用户决定)】🔴 **QA4AGENTS 投稿已取消 + ISSRE industry talk 一并放弃** — 原因: IEEE 会议/workshop 录用后需付费注册 + 本人到场才进 proceedings/Xplore, 不适合作者情况。**由此确立的第一筛选条件: 选 venue 前必须先确认\"是否需付费注册+本人到场\", 需要则不投。**期刊(IEEE Software/EMSE/JSS/TSE)无此要求 → 今后走期刊轨。(教训归属: 该条件应在推荐 venue 时就核对, 而非准备投稿时才提出 — 本次由 Claude 疏漏。)📦 已产出资产(未浪费, 实质优于已发表 arXiv v1): submissions/qa4agents_workshop_paper.md (22例逐条语料表/显式RQ1-3/A-B判别器/13-22计数更正/benchmark章/文风重写 句长35.9→15.2) + latex/qa4agents_workshop.tex (IEEEtran 7页 0error 编译通过, Fig.1 TikZ矢量图) + QA4AGENTS_RUNBOOK.md (已标注取消, 保留 EasyChair/IEEE录用链路作流程参考)。【2026-11-05 演进】(b)(c) 已发生：IEEE Software 11-04 拒稿 → V37.9.378 以本稿为底稿产出 journal_submission_v3.md（叠加 IEEE Software 三审 + 分母研究）。剩 (a) arXiv v2（从 v3 出）+ 期刊改投，决策项见「论文 #1 · IEEE Software ❌ REJECTED」条 D1–D5。(d) 论文 #2 已于 2026-10-06 发表 arXiv:2610.05981。",
@@ -305,7 +316,6 @@
       "【2026-08-14 三镜头对抗审计 V37.9.303-305 · dev 全闭环 · 剩 Mac Mini 被动验证】三批合并+git fetch+reset 同步后: (303) python3 slo_benchmark.py --save 重生成报告 — token 段首次出真值 + 趋势窗口 Requests 大幅下降 = 口径修正非流量下降勿惊; dashboard/周报 proxy 死时应显 STALE_DATA 非 ALL PASS (304) daily_sync 的 rsync 真失败/TM 跳过首次变 watchdog 可见 (告警=盲区解除非新 bug); 空 crontab 场景 watchdog 会真告警 (305) 次日 03:00 dream Radar #1 扫昨日全天 (daily_signals_{昨日}.json 应现非空 signals 若真有共振) + 06:00 kb_radar 读同一份 + ban-list 空时 kb_dream.log 出 WARN。另: [36] 元规则 19/23 尾注已核对闭合 (绿 audit 同 19/23 = dev 常态: 3 advisory ⚠️ + 1 需 Mac Mini runtime)",
       "【✅ 2026-08-14 审计登记 [43] 全部收口 (V37.9.308 a+c / V37.9.314 b+d+e+f+g+h) · (i) 已决策执行 V37.9.315, 剩 Mac Mini 被动验证】V37.9.314 六连: (h) backup MIN_KEEP=3 下限 + verify_archive 产物校验(存在/≥1MB/tar 结构, 失败 exit 4) (g) crontab_safe 写操作 mkdir 互斥锁(stale>120s 回收, 拿不到 abort) (b) upgrade_openclaw 收编 restart.sh(退役裸后台 gateway 双管理) + HEALTH 参与判定 (f) TZ python-side pin(kb_dream_helpers/aggregator + kb_write TS, SYSTEM_TZ 默认 HKT, Mac Mini no-op) (d) 🔴 dream Radar 三件套结构性哑炮修复: 三件套曾在 30K 截断尾部**从未进过 LLM**(V37.9.46-56 管道被 V37.9.68 静默掐断), 现前插 preamble + 退役 ~114 行 REDUCE_SYSTEM/REDUCE_PROMPT 死代码 + REDUCE_CHARS 记真值; 顺带发现三层守卫(surrogate/credibility/INV-DREAM-003)自 V37.9.68 起被死代码喂饱 vacuous, 完整反污染条款(Bad JSON/平台状态禁令/Hugging Face 示例)补进 4 个活 system prompt + 守卫演进钉活文本 (e) picker 评级污染对齐修复(字段头区分器 + 首行抽星双层)。守卫 28 单测 + sabotage 五连全开火。(i) ✅ V37.9.315 (2026-08-17 用户拍板): config.yaml slo.min_sample_count 200→30 (单一消费点 slo_benchmark.py:103, 零 pin 零治理引用), 行为实证 25 样本仍 OBSERVING 防 demo 假 PASS / 33 样本开始真判定; ✅ 2026-08-17 14:54 Mac Mini E2E 验证通过: Verdict=ALL PASS (3/5 passed, 0 observing, 2 n/a; min samples ≥30), 60 样本 p95=22789ms ≤50000 零错误 = 该 benchmark 自 V37.9.99 建立三态判定以来首次真判定。运行时副本滞后实录: 首跑仍读 200 (config_loader 优先 ~/config.yaml, FILE_MAP 2min 轮询), 同步后重跑即 PASS。[43] 9 个 sub-finding 全部收口结案。",
       "【V37.9.306 kb_evening LLM 韧性 · dev 闭环 · 剩今晚 22:00 验证】同步后今晚 22:00 kb_evening 首次带 300s 超时+retry=1 运行 → 预期 cat ~/.kb/last_run_evening.json 显 status=ok。若仍 llm_failed 且 reason=TimeoutError (300s 也不够) = 后端持续性慢非瞬态, 贴日志走 provider 侧排查 (非本修复失效)。另诚实登记不改: kb_review 周报同走共享 call_llm 仍 retries=0 — 能力已就位(传参即可)但无失败证据不预防性改(原则 #8/#34), 待其真失败再 wire。",
-      "【✅ 2026-08-17 全链闭环实证 (V37.9.308-312, PR#875/876/877 已合并+同步+复测) · 剩两项纯被动观察】合并同步后 Mac Mini 四步复测全绿: 运行时副本含 V37.9.311 marker / git status 完全干净(嵌套仓库93M+碎片已删, chaspark cache 被 gitignore 消化) / openclaw_backup rc=0 Backup done / movespeed_daily_sync rc=0 status:ok 471M。脚本 PATH 是整行覆盖式 export → 手动运行与 cron 环境等价, 复测代表性充分。剩余被动观察: (a) 明晨 03:00/04:00 双 cron 首次全自动跑(预期 watchdog 不再报 skipped_no_ssd, 无消息=确认) (b) V37.9.311 fallback 分支活体验证 = 下次 4.27 staging 锁文件瞬态自然出现时日志应为 'OK (fallback):' 而非假失败 (c) V37.9.308: 未来某次部署 restart 失败时应收到 quiet_alert(首次出现=盲区解除非新 bug)。",
       "【docs/slo_benchmark_report.md 入库副本陈旧 · Mac-Mini-gated 证据刷新 · 低优】仓库版仍是 V37.9.303 时代快照 (Verdict=OBSERVING / samples 25 / min samples ≥200), V37.9.315 门槛调 30 后该 artifact 与 config.yaml 现实双重不一致。真实生产版已在 Mac Mini 生成 (2026-08-17 14:54, ALL PASS / 60 样本 / p95 22789ms)。**dev 不可自行重生成** (需 live proxy_stats.json, 仅 Mac Mini 有) 且不得手写正文 (原则 #23 禁编造)。刷新路径: 用户 Mac Mini 执行 cat ~/openclaw-model-bridge/docs/slo_benchmark_report.md 贴回 → session 原样入库提交。价值 = 原则 #18 证据密度 (首份 ALL PASS 生产 SLO 证据, 对外可引用), 非阻塞项。",
       "【V37.9.316 对抗审计 data_clean 五连修 · dev 全闭环 · 剩 Mac Mini 被动验证】合并 + git fetch+reset 同步（data_clean.py/tool_proxy.py 走 FILE_MAP）+ **重启 proxy** 后: (a) DC-1 血案闭合信号 —— 对含 BARCELONA/Latest/TEMPE 类真实词的表跑 remove_test 不再误删, 结果带「命中关键词: kw×N」明细（关键词表固有歧义如 bar=压力单位/地名前缀仍可能命中, 靠此明细 + 版本快照可审计回滚, 诚实边界）(b) DC-3: 列名写错时 PA 回复出现「⚠️ fix_case ...（列不存在: X）」而非绿 ✓ (c) DC-4: dedup_near 结果显示「假定 ID 列: <首列名>」—— 若用户数据首列不是 ID, 这是发现误删的信号 (d) DC-2/DC-5: report.md 里 unfixable 行号不再重复, 且前序删行时带「本步输入」标注。无消息 = 确认正常（本修复只在真跑 data_clean 时可见, 非常驻 cron）。",
       "【V37.9.319 KB 覆盖率四舍五入 ✅ dev 闭环 · 剩被动验证】同步后下次 preflight --full 的 KB 索引段: 未全覆盖时不再显示「100%」而是真实值 (如 99.5%), 且不再与「N 个待索引」自相矛盾; 真全覆盖时才出现 100.0%。若出现「覆盖不足 fail」而实际覆盖 >90% = COV_PCT 小数提取回归, 贴我。",
@@ -331,14 +341,10 @@
         "added": "2026-09-02"
       },
       {
-        "item": "【ai_leaders_x 去留 · 需 Mac Mini 数据非印象】该 job 自 V37.9.108 起被 blogs/bsky 替代、每日 9-17×429 WARN 进 watchdog（告警噪声面），但产出是否真为零未实测。判据命令: for f in ~/.openclaw/jobs/ai_leaders_x/cache/last_run.json; do cat $f; done; grep -c \"new\\\":[1-9]\" ~/.openclaw/logs/jobs/ai_leaders_x.log 近 7 天 —— 若 7 天 new 总和 ≤3 → 下版 enabled:false + watchdog JOBS 摘除 + crontab_safe.sh remove（代码保留备 revert，openclaw_run/pwc 先例）；若仍有稳定产出则保留并把 tier core→auxiliary",
+        "item": "【ai_leaders_x 去留 · 需 Mac Mini 数据非印象】该 job 自 V37.9.108 起被 blogs/bsky 替代、每日 9-17×429 WARN 进 watchdog（告警噪声面），但产出是否真为零未实测。判据命令: for f in ~/.openclaw/jobs/ai_leaders_x/cache/last_run.json; do cat $f; done; grep -c \"new\\\":[1-9]\" ~/.openclaw/logs/jobs/ai_leaders_x.log 近 7 天 —— 若 7 天 new 总和 ≤3 → 下版 enabled:false + watchdog JOBS 摘除 + crontab_safe.sh remove（代码保留备 revert，openclaw_run/pwc 先例）；若仍有稳定产出则保留并把 tier core→auxiliary 【11-09 旁证（自 PR #977 吸收）】Top 5 闸门取证：ai_leaders_x 结果文件停在 11-07 09:02，11-08、11-09 两次 09:00 运行都没重写（0 条新推文提前退出），闸门已把它挡出 Top 5；去留仍按上面判据命令的 7 天数据决定。",
         "added": "2026-09-02"
       },
       "[2026-09-02 V37.9.349 → hotfix2] Mac Mini 两轮实录: 交互 zsh 手跑 PyPI 周下载 2/⭐10 fork 1 但 S2 匿名 429; `bash -lc` 复测 S2 走 key 得引用 0(真实测量值) 但 PyPI TLS EOF 断连. 待用户定性 PyPI: (1) 对照两条 shell 路径 python/OpenSSL 是否相同: `bash -lc 'command -v python3; python3 -c \"import ssl,sys;print(sys.executable, ssl.OPENSSL_VERSION)\"'` vs 交互 shell 同一句; (2) `bash -lc 'python3 ~/openclaw-model-bridge/influence_metrics.py'` 看 PyPI 是否复现(hotfix2 后 stderr WARN 会带 python=/OpenSSL hint). 若两路径 python 不同且 bash -lc 是系统 LibreSSL → health_check 显式用 Homebrew python3(镜像 mm_index MM_PYTHON); 若相同且不复现 = 瞬态登记观察不加机器. 周一 09-07 09:00 周报第 10 段为最终验收.",
-      {
-        "item": "【GitHub 仓库 About 描述 + topics 陈旧 · 用户在 GitHub 网页设置】现描述「Connect any LLM to OpenClaw — production-tested middleware for Qwen3-235B and beyond」+ topic qwen3, 与现态 (13-provider control plane, primary doubao_21, Qwen3 仅 fallback) 不符; 仓库内无法改, 建议文案见 V37.9.352 收工报告. 改完告知即闭合.",
-        "added": "2026-09-09"
-      },
       "V37.9.355 Mac Mini 首跑验证 (用户被动观察, 合并同步后): (a) 18:00 rss_blogs: grep \"RSS 抓取失败\" ~/.openclaw/logs/jobs/rss_blogs.log — deepmind.google / spectrum.ieee.org 死链即剪枝 (dev EGRESS_BLOCKED 未预验, FAIL-OPEN) (b) 08:00/20:00 arxiv 推送出现世界模型/VLA/人形标题 (c) 11:00 S2 / 12:00 DBLP 18 词后无新增 429/503 (d) 14:00 github_trending 出现 robotics/world-model 仓库 (e) 一周后 06:00 kb_radar Top 5 与 22:30 deep_dive 出现 world model/VLA 条目 = 对齐本体生效的用户可见信号 (f) 机器人相关 KB note 自动标签出现 技术/机器人",
       "V37.9.356 货代 L2 判据重定义 Mac Mini 被动验证 (已同步, 两副本标记 1/1, 09-23 14:00 首次真实运行, 14:05 后 cat ~/.openclaw/jobs/freight_watcher/cache/last_run.json 应 status ok + sent true): (a) 低信号日 Discord 应收到货代报告 (可含「本期无显著…」段) 而非只收「LLM 输出格式异常」告警; (b) preflight --full 11/19 文案变为「LLM 输出三层格式异常」分支 (仅真格式异常时出现)。取证已定量 (09-22): 日志窗口 08-14→09-22 共 40 运行日全跑, parse_low 仅 1 次 = 09-21 5/15 (2.5%), 09-22 健康 run 8/15 仅多 1 条过旧阈值 7, ASCII 冒号 0, 三层 header 齐; 「09-21 没跑」推断已被告警行日期推翻 (parse_low 路径 exit 于任何 bash log() 之前故无时间戳行)。两条低优观察不动手: freight 日志起点被截断于 08-14 一次运行中段 (仓库无轮转 job, 原因在仓库外); chinadaily bizchina_rss.xml 404 (per-source FAIL-OPEN, 持续约一周再按 NBER 先例评估剔除)。",
       "V37.9.357 5 脚本转义 bug 修复 Mac Mini 验证 3/4 已闭环 (09-23 实测: finance_news 07:30 / ontology_sources 09-22 20:00 / hn_watcher 09-22 20:45+09-23 08:45 均为修复后干净运行, 运行时副本 5/5 grep -cF 'cd \\\"'=0): 剩 freight 09-23 14:00 后 ~/.openclaw/logs/jobs/freight_watcher.log 的 cd 错误计数应停在 39 不再增长",
@@ -363,19 +369,11 @@
         "added": "2026-11-09"
       },
       {
-        "item": "【✅ 27.8 跟踪点已由第十七次评估接续 · 2026-11-19 V37.9.388】11.4 / 11.5 均 DIRTY，连续干净计数 1 → 0；(b) hotfix 可判单元问题在读数到来前未决定，本次按现规则执行，计数归零后暂无对象（保留为开放项）；(c) tripwire 见下一条；(d) 7.2 / 7.4 模型输出上限核对保留。接续项见【OpenClaw 第十七次评估跟踪】。",
-        "added": "2026-11-11"
-      },
-      {
-        "item": "【✅ 已闭环 V37.9.382 · 2026-11-09】router 赢家变 kimi_k3 的连带效应：Mac Mini 回传 ROUTER_ENFORCE=unset (cron env 未设, router 仅 shadow 记录, radar retry 自 07-01 未触发 = 零运行时影响) + tokenhub 看图探针 C 返回「红色」finish=stop → V37.9.382 flip verified_vision, cap_score 12→14, text+prefer reasoning 重回 doubao_21_tokenhub (24 > kimi_k3 23)；无 prefer 时与 qwen 并列 14, 稳定排序取 qwen。",
-        "added": "2026-11-09"
-      },
-      {
         "item": "【🟡 已定性 · 观察中 · tokenhub 关思考拒答 · 2026-11-09】探针 A（批量形态 + thinking:disabled）返回固定拒答「针对这个需求我无法为你提供相应帮助…」，判定行只看思考 token 误报 ✅（原则 #36-1）。用户 Mac Mini 两条复测：refusal_probe.py 关思考 ×9 = 原题 1/3、论文摘要 0/3、新闻 1/3（共 2/9），不关思考对照 1/1 正常但 77.6 秒；refusal_scan.py：10:55 切换后 26 条逐条结果（chaspark 5 / semantic_scholar 10 / github_trending 10 / ai_leaders_blogs 1）+ 16 个 KB/原始响应文件零拒答零过短零失败。这些任务只在 HTTP 错误/解析失败/空内容时重试，拒答是非空内容会被当成功记录 → 0/26 是真实首答。若生产拒答率同为 2/9，26 条全无拒答的概率约 0.15% → 拒答集中在探针这类短而无上下文的单句指令，真实批量提示目前未受影响。复测脚本判定行把「短题被拒」写成「批量任务受影响」= 又一次越过证据。不改代码，关思考维持（对照组 77.6s 是去掉它的代价）。🔴 触发条件：生产产物里一旦出现拒答文案（重跑 ~/refusal_scan.py 即可查，SCAN_SINCE 可改起点）→ 在 adapter 批量路径加「检出拒答文案即以同参数重试一次」，一处覆盖全部批量调用方；届时需同步考虑 per-item 任务会把拒答当成功推送这一面。",
         "added": "2026-11-09"
       },
       {
-        "item": "【🟡 V37.9.384 已合并 PR #973 · Top 5 picker 新鲜度闸门 · 2026-11-09 · 剩被动观察】接 V37.9.383 登记的 finding。Mac Mini 取证（16:00 前后）：hf 6.0h / s2 4.6h / arxiv 8.0h / github 2.0h / rss 22.0h / blogs 2.5h / bsky 23.0h / hn 1.3h 均 < 26h，ai_leaders_x 55h（11-07 09:02 后两次 09:00 运行都未重写）= 陈旧类问题在线上真实存在；DBLP 已删出 picker 无法再回溯其产物出现次数。同一份取证里 9 源 41 条结果 ⭐≥4 为 0、Top 5 为空（no picks）；对齐诊断已定性：41 条全部带 🎚️ 且解析正常，星数全在 1–3 = 当日真实低对齐非解析失败。待观察：10:55 切到 doubao_21_tokenhub 后各源多为 1–2 星（切换前 arxiv {2:5,3:5}），连续几天 ⭐≥4 都为 0 再评估新主模型打分尺度是否偏严。合并同步后 Mac Mini 实测 stale_sources = [ai_leaders_x 56.0h > 26.0h]，闸门生效。剩余被动观察：次日 22:00 kb_evening.log 出现「结果文件 …h 未更新 … 不计入 Top 5」行；ai_leaders_x 为何连续两次 09:00 未重写结果文件（0 条新推文提前退出，属已知 429 形态）不在本项处理。",
+        "item": "【🟡 V37.9.384 闸门已闭环（PR #973/#975；自 PR #977 吸收）· 2026-11-09 · 剩打分尺度观察】接 V37.9.383 登记的 finding。Mac Mini 取证（16:00 前后）：hf 6.0h / s2 4.6h / arxiv 8.0h / github 2.0h / rss 22.0h / blogs 2.5h / bsky 23.0h / hn 1.3h 均 < 26h，ai_leaders_x 55h（11-07 09:02 后两次 09:00 运行都未重写）= 陈旧类问题在线上真实存在；DBLP 已删出 picker 无法再回溯其产物出现次数。同一份取证里 9 源 41 条结果 ⭐≥4 为 0、Top 5 为空（no picks）；对齐诊断已定性：41 条全部带 🎚️ 且解析正常，星数全在 1–3 = 当日真实低对齐非解析失败。待观察：10:55 切到 doubao_21_tokenhub 后各源多为 1–2 星（切换前 arxiv {2:5,3:5}），连续几天 ⭐≥4 都为 0 再评估新主模型打分尺度是否偏严。合并同步后 Mac Mini 实测 stale_sources = [ai_leaders_x 56.0h > 26.0h]，闸门生效。11-09 22:00 kb_evening.log 实录 WARN「AI Leaders 结果文件 61.0h 未更新 (上限 26h)」= 定时任务路径生效，被动观察闭环。唯一剩余：连续几天 ⭐≥4 是否一直为 0（新主模型打分尺度）；ai_leaders_x 为何连续两次 09:00 未重写结果文件（0 条新推文提前退出，属已知 429 形态）不在本项处理。",
         "added": "2026-11-09"
       },
       {
@@ -389,16 +387,16 @@
     ],
     "open_prs": [],
     "blocked_on": "",
-    "focus": "2026-12-04: V37.9.392 已交付——2026.11.11–12.2 机械读数（11.12 / 11.13 DIRTY、三版不可判，计数仍 0/2，继续 hold，tripwire 59/75）。待用户：合并后同步 Mac Mini；19.8 协议两处规则问题待决定；论文 #1 期刊改投 D1–D5 仍待决策。",
+    "focus": "2027-01-01: V37.9.396 Antigravity 接管 Phase 0–1 卫生收敛 + 2027-01-01 test_daily_observer 跨年回归根治（CLAUDE.md changelog 第五轮归档 734KB→~330KB / Provider 文档表对齐 deepseek_flash 主力 / status.json 瘦身）。Phase 2 待办：外部 Issue #835 回复、OpenClaw 28.9 机械读数与 Tripwire 阈值处置、2026 Q4/年度纲领复核（R1–R5）。",
     "recent_changes": []
   },
   "quality": {
     "security_score": 98,
-    "test_count": 6977,
-    "last_regression": "2026-12-22 10:21 pass",
+    "test_count": 6986,
+    "last_regression": "2027-01-01 11:20 pass",
     "coverage_pct": 0,
     "security_score_time": "2026-07-20 01:07",
-    "test_suites": 211,
+    "test_suites": 213,
     "governance_invariants": "91/91",
     "governance_checks": "746/760",
     "version": "0.37.9.200",
@@ -466,7 +464,7 @@
     "stage": "Stage2: 从系统构建者升级为被社区认可的系统作者",
     "mentor_review": "2026-04-03: 确认Stage1完成，主战场=Agent Runtime Control Plane + Memory Plane，下一步补证据而非功能"
   },
-  "focus": "2026-12-22: 生产主力已切到 deepseek_flash（DeepSeek V4.1 Flash @ ai-tokenhub），doubao_21_tokenhub 为首位 fallback。待观察：WhatsApp 文字与图片实测；几天内批量产出是否出现拒答文案；流式与 JSON 模式未测。待清理：Mac Mini FALLBACK_ORDER 里已退役的 doubao_21；tools/flash_setup.py 稳定后删除；该 key 已在对话出现过，建议轮换。",
+  "focus": "2027-01-01: V37.9.396 Antigravity 接管 Phase 0–1 卫生收敛 + 2027-01-01 test_daily_observer 跨年回归根治（CLAUDE.md changelog 第五轮归档 734KB→~330KB / Provider 文档表对齐 deepseek_flash 主力 / status.json 瘦身）。Phase 2 待办：外部 Issue #835 回复、OpenClaw 28.9 机械读数与 Tripwire 阈值处置、2026 Q4/年度纲领复核（R1–R5）。",
   "notes": "",
   "preferences": [
     "[auto] 常用工具：read(10次)、sessions_spawn(8次)、sessions_history(8次)",

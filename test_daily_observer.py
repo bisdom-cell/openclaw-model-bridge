@@ -1871,9 +1871,14 @@ class TestV37_9_92_StatusJsonClosure(unittest.TestCase):
         self.assertEqual(observer["last_run_date"], "2026-06-01")
         self.assertTrue(observer["v37_9_92"],
             "V37.9.92 marker must be in payload")
-        # last_updated_at: ISO format string
+        # last_updated_at: ISO format string (V37.9.396: 退役硬编码 '2026-' 防跨年假失败)
         self.assertIsInstance(observer["last_updated_at"], str)
-        self.assertIn("2026-", observer["last_updated_at"])
+        self.assertRegex(
+            observer["last_updated_at"],
+            r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$",
+            f"last_updated_at 须为 ISO-8601 秒级时间戳: {observer['last_updated_at']!r}",
+        )
+        obs.datetime.fromisoformat(observer["last_updated_at"])
 
     def test_audit_action_recorded(self):
         """V37.9.92: save_status must be called with audit_action so the

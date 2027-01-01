@@ -23,7 +23,7 @@
 | GLM-5.3 Coding (ai-tokenhub) | glm-5-3-260814 | text | Yes | Yes | 131K | text, reasoning |
 | Kimi K3 (ai-tokenhub) | kimi-k3-260716 | text | Yes | Yes | 262K | text, tool_calling, streaming, reasoning |
 
-插件接入：Doubao 经 `providers.d/doubao_seed_21_provider.py`（primary，Ark）与 `providers.d/doubao_21_tokenhub_provider.py`（同模型 @ ai-tokenhub，原 `doubao_provider.py` V37.9.52 接入 → V37.9.345 改名）（V37 Provider Plugin Interface）。
+插件接入（6 个 `providers.d/` 插件，V37 Provider Plugin Interface）：`deepseek_flash_provider.py`（主力，V37.9.393/394）、`doubao_21_tokenhub_provider.py`（首位 fallback；方舟版 `doubao_seed_21_provider.py` 已于 V37.9.381 退役）、`deepseek_full_provider.py`、`deepseek_provider.py`、`glm5_coding_provider.py`、`kimi_k3_provider.py`。
 
 ## 验证档位
 
@@ -66,12 +66,12 @@
 
 > Reasoning 维度 V37.9.53 新增（doubao seed reasoning model 实证驱动）。cap_score（V37.9.381 方舟版 doubao_21 的 16 退出后；V37.9.382 `doubao_21_tokenhub` 本平台看图实测 flip verified_vision 12→14）: Qwen3 14 / `doubao_21_tokenhub` 14 / Kimi K3 13。生产主力由 `PROVIDER` env 决定不看 cap_score；cap_score 只影响无 `FALLBACK_ORDER` 时的自动排序与 router 选择（text+prefer reasoning 现选 `doubao_21_tokenhub` 14+10，与生产主力一致；无 prefer 时与 qwen 并列，稳定排序取先注册的 qwen）。
 
-## Fallback 降级路径（V37.9.381 现状）
+## Fallback 降级路径（V37.9.394 现状）
 
 ```
-Doubao Seed 2.1 Pro @ ai-tokenhub (Primary = PROVIDER env `doubao_21_tokenhub`, 300s timeout)
+DeepSeek V4.1 Flash @ ai-tokenhub (Primary = PROVIDER env `deepseek_flash`, 300s timeout)
     ↓ 失败 / 超时 / 电路断路 (连续 5 次失败 open, 300s 后 half-open)
-DeepSeek-V4-Pro 满血 GA → DeepSeek 量化 → Qwen3-235B
+Doubao Seed 2.1 Pro @ ai-tokenhub → DeepSeek-V4-Pro 满血 GA → DeepSeek 量化 → Qwen3-235B
     (FALLBACK_ORDER env 显式有序链, V37.9.218; 逐级降, image 请求自动跳过纯文本 provider)
     ↓ 全链失败
 502 Error (完整 upstream 错误链一起返回, V37.8.10 compose_backend_error_str)

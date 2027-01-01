@@ -5,7 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Tests](https://img.shields.io/badge/tests-6977%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-6986%20passed-brightgreen.svg)]()
 [![Providers](https://img.shields.io/badge/providers-13%20supported-orange.svg)]()
 [![Governance](https://img.shields.io/badge/invariants-91%2F91%20%2B%2023%20MR-blueviolet.svg)]()
 [![Security](https://img.shields.io/badge/security-95%2F100-green.svg)]()
@@ -13,7 +13,7 @@
 [![Fail-Fast](https://img.shields.io/badge/LLM%20cron%20fail--fast-17%2F21%20aligned-brightgreen.svg)]()
 [![Notifications](https://img.shields.io/badge/notifications-WhatsApp%20%2B%20Discord-informational.svg)]()
 
-> **Current version:** `v37.9.395` / `0.37.9.200` (2026-12-22) — see [`CLAUDE.md`](CLAUDE.md) for full changelog.
+> **Current version:** `v37.9.396` / `0.37.9.200` (2027-01-01) — see [`CLAUDE.md`](CLAUDE.md) for full changelog.
 > **Latest milestone:** 📄 **ArXiv paper #2 published** — [**arXiv:2610.05981**](https://arxiv.org/abs/2610.05981) (2026-10-06, cs.SE): *Mechanizing the User's Eye* — pre-registered shadow→on deployment of a sabotage-validated fail-plausible observer, the observer's own incident log (O1–O10), and a quiet-window negative result reported as undefined precision rather than success. Follow-up to paper #1 [**arXiv:2606.14589**](https://arxiv.org/abs/2606.14589) (2026-06-15, cs.SE): the *fail-plausible* concept + a 5-class taxonomy of silent failures from 22 production incident postmortems (IEEE Software in review; ISSRE rejected 2026-08-14, conference track closed — journal-first strategy V37.9.307). **Constitutional priority now: LLM-Observer (机械化人眼)** — an automated user-perspective observer that catches *fail-plausible* silent failures **before the user does** (the paper's headline open problem: ~70% of silent failures were caught by looking at the product, while tests/governance caught ≈0%). Stages 0-6 built: design doc → 22-incident labelled ground-truth → 2-layer detector (deterministic S1-S5 pre-filter + LLM-judge) → sabotage self-validation harness → community-runnable [fail-plausible bench](docs/fail_plausible_bench.md). Guiding principle: **日落法 (Sunset Law) — reduce complexity before adding features** (原则 #34 + MR-22/MR-23).
 
 ## Product Layers: What's Core vs. What's the Author's PA Instance
@@ -100,13 +100,15 @@ Layer 3 is not product clutter — it is the **production evidence** for layers 
 
 | Provider | Default Model | Role today | Tier |
 |----------|--------------|-----------|------|
-| **Doubao Seed 2.1 Pro** (ai-tokenhub, plugin, `doubao_21_tokenhub` 槽位) | doubao-seed-2-1-pro-260628 | **Primary** (PROVIDER env, V37.9.381；方舟版 `doubao_21` 的 key 2026-10-28 被停用后退役，同模型平台冗余兑现) | feature_verified（V37.9.342/343 E2E text+tool_calling+reasoning + V37.9.382 看图 = 4/6） |
-| **DeepSeek-V4-Pro 满血** (ai-tokenhub, plugin) | deepseek-v4-pro-ga-260813 | Fallback #1 (R1 reasoning；2026-10-28→11-09 方舟 key 失效期间承接全部流量 12 天) | feature_verified（V37.9.340 E2E text+reasoning） |
-| **DeepSeek-V4-Pro 量化** (self-host, plugin) | DeepSeek-V4-Pro-w4a8-mtp | Fallback #2 | feature_verified |
-| **Qwen** (Remote GPU) | Qwen3-235B + Qwen2.5-VL-72B | Fallback #3 兜底（前主力 V27→V37.9.222；链上唯一 vision fallback） | production_observed |
+| **DeepSeek V4.1 Flash** (ai-tokenhub, plugin, `deepseek_flash`) | deepseek-v4-1-flash-261214 | **Primary** (PROVIDER env, V37.9.394 探针通过后切为主力；单模型多模态 + 可关思考) | feature_verified（V37.9.394 E2E text+vision+tool_calling+reasoning = 4/6） |
+| **Doubao Seed 2.1 Pro** (ai-tokenhub, plugin, `doubao_21_tokenhub` 槽位) | doubao-seed-2-1-pro-260628 | Fallback #1（V37.9.381→394 曾为主力；方舟版 `doubao_21` 退役后同模型平台冗余兑现；支持看图） | feature_verified（V37.9.342/343 E2E text+tool_calling+reasoning + V37.9.382 看图 = 4/6） |
+| **DeepSeek-V4-Pro 满血** (ai-tokenhub, plugin) | deepseek-v4-pro-ga-260813 | Fallback #2 (R1 reasoning；2026-10-28→11-09 方舟 key 失效期间承接全部流量 12 天) | feature_verified（V37.9.340 E2E text+reasoning） |
+| **DeepSeek-V4-Pro 量化** (self-host, plugin) | DeepSeek-V4-Pro-w4a8-mtp | Fallback #3 | feature_verified |
+| **Qwen** (Remote GPU) | Qwen3-235B + Qwen2.5-VL-72B | Fallback #4 兜底（前主力 V27→V37.9.222；vision fallback 兜底） | production_observed |
 | **GLM-5.3 coding** (ai-tokenhub, plugin, V37.9.339 换版本) | glm-5-3-260814 | On-demand coding (`?provider=glm5_coding` / chat 前缀 `glm `) | feature_verified（V37.9.340 E2E text+reasoning） |
+| **Kimi K3** (ai-tokenhub, plugin, `kimi_k3`) | kimi-k3-260716 | available (V37.9.345 接入；无 vision) | feature_verified（V37.9.346/347 E2E text+tool_calling+streaming+reasoning+json_mode） |
 | **OpenAI** | GPT-4o | available | declared |
-| **Google Gemini** | Gemini 2.5 Flash | ~~retired from fallback~~ (HK geo-block, V37.9.129; embedding API 仍用于 mm_index) | smoke_tested |
+| **Google Gemini** | Gemini 2.5 Flash | ~~retired from fallback~~ (HK geo-block, V37.9.129; embedding API 仍用于 mm_index) | production_observed（已退役出链） |
 | **Anthropic Claude** | Claude Sonnet 4.6 | available | declared |
 | **Kimi** (Moonshot AI) | Kimi K2.5 (1T MoE) | available | declared |
 | **MiniMax** | MiniMax M2.7 | available | declared |
@@ -524,7 +526,7 @@ The `auto_deploy.sh` script maps ~118 repo files to runtime locations (FILE_MAP)
 ## Testing
 
 ```bash
-# Full regression (211 suites / 6977 tests / 0 fail; must ALL pass before push)
+# Full regression (213 suites / 6986 tests / 0 fail; must ALL pass before push)
 bash full_regression.sh
 
 # Individual test suites (run full_regression.sh for totals)
